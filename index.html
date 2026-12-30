@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -22,6 +21,7 @@ section{padding:16px}
 #authScreen{max-width:420px;margin:60px auto;padding:20px;text-align:center}
 #authScreen h1{font-size:32px}
 .small{color:#bbb;font-size:13px}
+.googleBtn{background:#fff;color:#222;width:95%}
 </style>
 </head>
 <body>
@@ -35,6 +35,7 @@ section{padding:16px}
     <input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
     <button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button>
     <button onclick="login()">အကောင့်ဝင်မယ်</button>
+    <button class="googleBtn" onclick="googleLogin()">Google နဲ့ အကောင့်ဝင်မယ်</button>
     <p id="authMessage" class="small"></p>
   </div>
 </div>
@@ -156,13 +157,13 @@ import {createClient} from
 
 let supabase;
 let currentUser=null;
-
 const msg=document.getElementById('authMessage');
 
 try{
   const response=await fetch('/config');
   if(!response.ok) throw new Error('Config မရပါ');
   const config=await response.json();
+
   if(!config.supabaseUrl || !config.supabaseAnonKey)
     throw new Error('Supabase setting မပြည့်စုံပါ');
 
@@ -180,31 +181,74 @@ try{
   msg.textContent='ချိတ်ဆက်မှု အမှား: '+e.message;
 }
 
+window.googleLogin=async()=>{
+  if(!supabase){
+    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
+    return;
+  }
+
+  msg.textContent='Google နဲ့ အကောင့်ဝင်နေပါတယ်...';
+
+  const {error}=await supabase.auth.signInWithOAuth({
+    provider:'google',
+    options:{
+      redirectTo:window.location.origin
+    }
+  });
+
+  if(error){
+    msg.textContent='Google Login အမှား: '+error.message;
+  }
+};
+
 window.signup=async()=>{
+  if(!supabase){
+    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
+    return;
+  }
+
   const email=document.getElementById('email').value.trim();
   const password=document.getElementById('password').value;
+
   if(!email || password.length<6){
     msg.textContent='Email ထည့်ပါ။ Password အနည်းဆုံး ၆ လုံးရှိရပါမယ်။';
     return;
   }
+
   msg.textContent='အကောင့်ဖွင့်နေပါတယ်...';
   const {data,error}=await supabase.auth.signUp({email,password});
-  if(error){msg.textContent=error.message;return;}
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
   msg.textContent=data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email ထဲက အတည်ပြုလင့်ကို နှိပ်ပါ။';
   if(data.session) showApp(data.session.user);
 };
 
 window.login=async()=>{
+  if(!supabase){
+    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
+    return;
+  }
+
   const email=document.getElementById('email').value.trim();
   const password=document.getElementById('password').value;
+
   msg.textContent='အကောင့်ဝင်နေပါတယ်...';
   const {data,error}=await supabase.auth.signInWithPassword({email,password});
-  if(error){msg.textContent=error.message;return;}
+
+  if(error){
+    msg.textContent=error.message;
+    return;
+  }
+
   showApp(data.user);
 };
 
 window.logout=async()=>{
-  await supabase.auth.signOut();
+  if(supabase) await supabase.auth.signOut();
 };
 
 function showApp(user){
@@ -213,38 +257,52 @@ function showApp(user){
   document.getElementById('appShell').hidden=false;
   document.getElementById('userEmail').textContent='Email: '+user.email;
 }
+
 function showLogin(){
   document.getElementById('authScreen').hidden=false;
   document.getElementById('appShell').hidden=true;
 }
+
 window.showPage=(id)=>{
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 };
+
 window.addItem=(listId,nameId,priceId)=>{
   const name=document.getElementById(nameId).value.trim();
   const price=document.getElementById(priceId).value.trim();
+
   if(!name)return alert('ပစ္စည်းအမည်ထည့်ပါ');
+
   const card=document.createElement('div');
   card.className='card';
   card.textContent=name+(price?' - '+price:'');
   document.getElementById(listId).prepend(card);
 };
+
 window.addText=(listId,nameId,detailId)=>{
   const name=document.getElementById(nameId).value.trim();
+
   if(!name)return alert('အမည်ထည့်ပါ');
+
   const card=document.createElement('div');
   card.className='card';
   card.textContent=name+(detailId?' - '+document.getElementById(detailId).value:'');
   document.getElementById(listId).prepend(card);
 };
+
 window.previewVideo=()=>{
   const file=document.getElementById('videoFile').files[0];
+
   if(!file)return alert('ဗီဒီယိုရွေးပါ');
+
   const url=URL.createObjectURL(file);
   document.getElementById('videoPreview').innerHTML='';
+
   const v=document.createElement('video');
-  v.src=url;v.controls=true;v.style.width='100%';
+  v.src=url;
+  v.controls=true;
+  v.style.width='100%';
   document.getElementById('videoPreview').appendChild(v);
 };
 </script>
@@ -254,23 +312,31 @@ import {Room,createLocalTracks} from
 'https://esm.sh/livekit-client';
 
 let room=null;
+
 window.joinLive=async()=>{
   const roomName=document.getElementById('liveRoom').value.trim();
   const identity=document.getElementById('liveName').value.trim()||'Guest';
+
   if(!roomName)return alert('Room အမည်ထည့်ပါ');
+
   try{
     const res=await fetch('/getToken',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({room:roomName,identity})
     });
+
     const data=await res.json();
     if(!res.ok)throw new Error(data.error||'Token မရပါ');
+
     room=new Room();
     await room.connect(data.url,data.token);
+
     const tracks=await createLocalTracks({audio:true,video:true});
     for(const track of tracks)await room.localParticipant.publishTrack(track);
+
     document.getElementById('liveStatus').textContent='Live ချိတ်ဆက်ပြီးပါပြီ။';
+
     room.on('trackSubscribed',(track)=>{
       if(track.kind==='video'){
         const el=track.attach();
@@ -282,8 +348,13 @@ window.joinLive=async()=>{
     document.getElementById('liveStatus').textContent='Live အမှား: '+e.message;
   }
 };
+
 window.leaveLive=async()=>{
-  if(room){await room.disconnect();room=null;}
+  if(room){
+    await room.disconnect();
+    room=null;
+  }
+
   document.getElementById('liveStatus').textContent='Live မှ ထွက်ပြီးပါပြီ။';
   document.getElementById('liveVideo').innerHTML='';
 };

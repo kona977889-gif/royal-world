@@ -7,29 +7,105 @@
 <title>Royal World</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101323;color:white;font-family:Arial,sans-serif}
-header{background:#191e35;padding:18px;text-align:center;border-bottom:1px solid #343b5b}
-header h1{margin:0;color:#d9c17b}
-header p{margin:6px 0 0;color:#bbb}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px;background:#151a2d;position:sticky;top:0;z-index:5}
-nav button,.btn{background:#7045ff;color:white;border:0;border-radius:9px;padding:11px 5px;font-weight:bold}
-nav button.active{background:#d6ad53;color:#171321}
+body{
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif
+}
+header{
+ background:linear-gradient(135deg,#17120a,#30220a,#100d08);
+ padding:22px 15px;
+ text-align:center;
+ border-bottom:2px solid #d4af37
+}
+header h1{
+ margin:0;
+ color:#ffd700;
+ text-shadow:0 0 12px #b8860b;
+ letter-spacing:2px
+}
+header p{margin:7px 0 0;color:#e6d5a3}
+nav{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:7px;
+ padding:10px;
+ background:#100e09;
+ position:sticky;
+ top:0;
+ z-index:5;
+ border-bottom:1px solid #8b7025
+}
+nav button,.btn{
+ background:linear-gradient(135deg,#b8860b,#ffdf70,#a87908);
+ color:#171006;
+ border:1px solid #ffe49a;
+ border-radius:9px;
+ padding:12px 5px;
+ font-weight:bold
+}
+nav button.active{
+ background:#fff0ad;
+ color:#4b3300;
+ box-shadow:0 0 12px #d4af37
+}
 main{padding:14px;max-width:850px;margin:auto}
 .page{display:none}
 .page.active{display:block}
-.card{background:#1d2540;border:1px solid #303b5d;border-radius:13px;padding:15px;margin:12px 0}
-h2{color:#e7c66e}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px;background:#f4f4f4;color:#111}
+.card{
+ background:linear-gradient(145deg,#211b10,#11100c);
+ border:1px solid #9c792b;
+ border-radius:14px;
+ padding:15px;
+ margin:12px 0;
+ box-shadow:0 3px 14px #000
+}
+h2{color:#ffd700}
+input,textarea,select{
+ width:100%;
+ padding:12px;
+ margin:6px 0;
+ border:1px solid #b8953b;
+ border-radius:8px;
+ background:#f8f1df;
+ color:#171006
+}
 button{cursor:pointer}
-.btn{width:100%;margin:6px 0}
-.small{color:#bbb;font-size:13px}
-#videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.btn{
+ width:100%;
+ margin:6px 0;
+ padding:13px
+}
+.small{color:#d3c49a;font-size:13px}
+#videos{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:8px
+}
 video{width:100%;border-radius:10px;background:#000}
-#messages{max-height:200px;overflow:auto}
-.message{padding:8px;border-bottom:1px solid #444}
-.product{background:#252e4c;padding:12px;border-radius:10px;margin:8px 0}
-footer{text-align:center;padding:25px;color:#999}
+#messages{
+ max-height:200px;
+ overflow:auto
+}
+.message{
+ padding:8px;
+ border-bottom:1px solid #8b7025
+}
+.product{
+ background:#211b10;
+ border:1px solid #806323;
+ padding:12px;
+ border-radius:10px;
+ margin:8px 0
+}
+footer{
+ text-align:center;
+ padding:25px;
+ color:#d4af37
+}
 </style>
+
 </head>
 <body>
 

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -34,6 +35,13 @@ video {
   background:#222;
   border-radius:12px;
 }
+#count {
+  background:#20263b;
+  padding:12px;
+  border-radius:10px;
+  margin:15px;
+  font-size:20px;
+}
 #chat {
   background:#20263b;
   border-radius:12px;
@@ -62,6 +70,8 @@ video {
 <h1>👑 Royal World</h1>
 <h2>🔴 Live Room</h2>
 
+<div id="count">👥 Live ထဲရှိသူ: 0 ယောက်</div>
+
 <input id="room" value="royal-room" placeholder="Room Name">
 <br>
 <input id="name" placeholder="Your Name">
@@ -72,10 +82,10 @@ video {
 <div id="videos"></div>
 
 <div id="chat">
-  <h3>💬 Live Chat</h3>
-  <div id="messages"></div>
-  <input id="chatInput" placeholder="စာရိုက်ပါ">
-  <button id="send">ပို့မယ်</button>
+<h3>💬 Live Chat</h3>
+<div id="messages"></div>
+<input id="chatInput" placeholder="စာရိုက်ပါ">
+<button id="send">ပို့မယ်</button>
 </div>
 
 <script type="module">
@@ -87,6 +97,17 @@ let myName = "";
 
 const videos = document.getElementById("videos");
 const messages = document.getElementById("messages");
+const count = document.getElementById("count");
+
+function updateCount() {
+  if (!liveRoom) {
+    count.textContent = "👥 Live ထဲရှိသူ: 0 ယောက်";
+    return;
+  }
+
+  const total = liveRoom.remoteParticipants.size + 1;
+  count.textContent = "👥 Live ထဲရှိသူ: " + total + " ယောက်";
+}
 
 function showMessage(name, message) {
   const div = document.createElement("div");
@@ -129,6 +150,9 @@ document.getElementById("join").onclick = async () => {
 
     liveRoom = new Room();
 
+    liveRoom.on(RoomEvent.ParticipantConnected, updateCount);
+    liveRoom.on(RoomEvent.ParticipantDisconnected, updateCount);
+
     liveRoom.on(RoomEvent.TrackSubscribed,
       (track, publication, participant) => {
         const element = track.attach();
@@ -170,6 +194,7 @@ document.getElementById("join").onclick = async () => {
       videos.appendChild(video);
     }
 
+    updateCount();
     alert("Royal World Live Connected!");
 
   } catch (error) {
@@ -179,6 +204,7 @@ document.getElementById("join").onclick = async () => {
       liveRoom = null;
     }
     videos.innerHTML = "";
+    updateCount();
   }
 };
 
@@ -216,6 +242,7 @@ document.getElementById("leave").onclick = async () => {
     await liveRoom.disconnect();
     liveRoom = null;
     videos.innerHTML = "";
+    updateCount();
     alert("Live disconnected");
   }
 };

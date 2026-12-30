@@ -1,70 +1,722 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Royal World</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}[hidden]{display:none!important}
-header{background:#15110a;padding:16px;text-align:center;border-bottom:1px solid #b58b32}h1,.gold{color:#e8bd55}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:#15110a;padding:16px;text-align:center;border-bottom:1px solid #b58b32}
+h1,.gold{color:#e8bd55}
 button{background:linear-gradient(135deg,#f4d477,#a87920);color:#160f04;border:0;border-radius:9px;padding:12px;font-weight:bold;margin:4px;cursor:pointer}
 input,textarea,select{width:100%;padding:13px;margin:7px 0;background:#171717;color:white;border:1px solid #8d6b2b;border-radius:8px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;background:#111;padding:8px}nav button{flex:1;min-width:75px}
-section{padding:16px}.card{background:#171717;border:1px solid #705522;border-radius:12px;padding:15px;margin:12px 0}.page{display:none}.page.active{display:block}
-#authScreen{max-width:420px;margin:50px auto;padding:20px;text-align:center}.small{color:#bbb;font-size:13px}.status{color:#e8bd55;font-size:13px}
-.postMedia{width:100%;max-height:450px;object-fit:contain;border-radius:9px;margin-top:10px;background:#000}.postText{white-space:pre-wrap;overflow-wrap:anywhere}
-.groupCard{cursor:pointer}.groupCard:active{border-color:#f4d477}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:110px}
-</style></head><body>
-<div id="authScreen"><h1>👑 ROYAL WORLD</h1><p class="gold">ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
-<div class="card"><h3>အကောင့်ဝင်ရန် / အသစ်ဖွင့်ရန်</h3><input id="email" type="email" placeholder="Email လိပ်စာ"><input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
-<button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button><button onclick="login()">အကောင့်ဝင်မယ်</button><button onclick="googleLogin()">Google နဲ့ အကောင့်ဝင်မယ်</button><p id="authMessage" class="small"></p></div></div>
-<div id="appShell" hidden><header><h1>👑 ROYAL WORLD</h1><p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p></header>
-<nav><button onclick="showPage('home')">🏠 မူလ</button><button onclick="showPage('shop')">🛍️ ဆိုင်</button><button onclick="showPage('video')">🎬 ဗီဒီယို</button><button onclick="showPage('live')">🔴 Live</button><button onclick="showPage('group')">👥 Group</button><button onclick="showPage('jobs')">💼 အလုပ်</button><button onclick="showPage('units')">🪙 Units</button><button onclick="showPage('account')">👤 အကောင့်</button></nav>
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#111;padding:8px}
+nav button{flex:1;min-width:75px}
+section{padding:16px}
+.card{background:#171717;border:1px solid #705522;border-radius:12px;padding:15px;margin:12px 0}
+.page{display:none}
+.page.active{display:block}
+#authScreen{max-width:420px;margin:50px auto;padding:20px;text-align:center}
+.small{color:#bbb;font-size:13px}
+.status{color:#e8bd55;font-size:13px}
+.postMedia{width:100%;max-height:450px;object-fit:contain;border-radius:9px;margin-top:10px;background:#000}
+.postText{white-space:pre-wrap;overflow-wrap:anywhere}
+.groupCard{cursor:pointer}
+.groupCard:active{border-color:#f4d477}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:110px}
+</style>
+</head>
+<body>
+
+<div id="authScreen">
+<h1>👑 ROYAL WORLD</h1>
+<p class="gold">ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+<div class="card">
+<h3>အကောင့်ဝင်ရန် / အသစ်ဖွင့်ရန်</h3>
+<input id="email" type="email" placeholder="Email လိပ်စာ">
+<input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
+<button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button>
+<button onclick="login()">အကောင့်ဝင်မယ်</button>
+<button onclick="googleLogin()">Google နဲ့ အကောင့်ဝင်မယ်</button>
+<p id="authMessage" class="small"></p>
+</div>
+</div>
+
+<div id="appShell" hidden>
+<header>
+<h1>👑 ROYAL WORLD</h1>
+<p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">🏠 မူလ</button>
+<button onclick="showPage('shop')">🛍️ ဆိုင်</button>
+<button onclick="showPage('video')">🎬 ဗီဒီယို</button>
+<button onclick="showPage('live')">🔴 Live</button>
+<button onclick="showPage('group')">👥 Group</button>
+<button onclick="showPage('jobs')">💼 အလုပ်</button>
+<button onclick="showPage('units')">🪙 Units</button>
+<button onclick="showPage('account')">👤 အကောင့်</button>
+</nav>
+
 <main>
-<section id="home" class="page active"><div class="card"><h2 class="gold">မင်္ဂလာပါ 👋</h2><p>Royal World မှ ကြိုဆိုပါတယ်။</p><button onclick="showPage('shop')">ဆိုင်ဖွင့်ရန်</button><button onclick="showPage('account')">Post တင်ရန်</button></div><div class="card"><h3 class="gold">🌟 ဝန်ဆောင်မှုများ</h3><p>🛍️ အခမဲ့ဆိုင်ဖွင့်ခြင်း</p><p>🎬 ဗီဒီယိုမျှဝေခြင်း</p><p>🔴 Live လွှင့်ခြင်း</p><p>👥 Group ဖွဲ့ခြင်း</p><p>💼 အလုပ်ရှာခြင်း</p><p>🪙 Units နှင့် Gift</p></div><div class="card"><h3 class="gold">📰 နောက်ဆုံး Post များ</h3><div id="homeFeed"></div></div></section>
-<section id="shop" class="page"><h2 class="gold">🛍️ ဆိုင်နှင့် ပစ္စည်းများ</h2><div class="card"><h3>အခမဲ့ဆိုင်ဖွင့်ရန်</h3><input id="shopName" placeholder="ဆိုင်အမည်"><textarea id="shopDescription" placeholder="ဆိုင်အကြောင်း"></textarea><button onclick="createShop()">အခမဲ့ဆိုင်ဖွင့်မယ်</button><p id="shopMessage" class="status"></p></div><div class="card"><h3>📦 ပစ္စည်းတင်ရန်</h3><select id="shopSelect"><option value="">ဆိုင်ရွေးပါ</option></select><input id="productName" placeholder="ပစ္စည်းအမည်"><input id="productPrice" type="number" min="0" placeholder="ဈေးနှုန်း (ကျပ်)"><textarea id="productDescription" placeholder="ပစ္စည်းအကြောင်း"></textarea><button onclick="createProduct()">ပစ္စည်းတင်မယ်</button><p id="productMessage" class="status"></p></div><h3 class="gold">🏪 ဆိုင်များ</h3><div id="shopList"></div><h3 class="gold">📦 ပစ္စည်းများ</h3><div id="productList"></div></section>
-<section id="video" class="page"><h2 class="gold">🎬 ဗီဒီယို</h2><div id="videoFeed"></div></section>
-<section id="live" class="page"><h2 class="gold">🔴 Live</h2><div class="card"><p>Live ကို Group အတွင်းမှ ဖွင့်နိုင်ပါတယ်။</p><button onclick="showPage('group')">Group သို့သွားမယ်</button><p id="liveStatus">Live မဝင်ရသေးပါ။</p><div id="liveVideo"></div><button onclick="leaveLive()">Live ထွက်မယ်</button></div></section>
-<section id="group" class="page"><div id="groupHome"><h2 class="gold">👥 Group</h2><div class="card"><h3>Group အသစ်ဖွဲ့ရန်</h3><input id="groupName" placeholder="Group အမည်"><textarea id="groupDetail" placeholder="Group အကြောင်းအရာ"></textarea><button onclick="createGroup()">Group ဖွဲ့မယ်</button><p id="groupMessage" class="status"></p></div><h3 class="gold">Group များ (အတွင်းဝင်ရန် နှိပ်ပါ)</h3><div id="groupList"></div></div>
-<div id="groupRoom" hidden><button onclick="backToGroups()">← Group စာရင်းသို့</button><h2 class="gold" id="groupRoomTitle">Group</h2><p id="groupRoomDescription"></p><div id="hostPanel" class="card" hidden><h3>🔴 Group Live ဖွင့်ရန်</h3><input id="liveTitle" placeholder="Live ခေါင်းစဉ်"><input id="livePrice" type="number" min="0" value="0" placeholder="ကြည့်ခ Units (အခမဲ့ဆို 0)"><p class="small">ကြည့်ခ 0 ထားလျှင် အခမဲ့ဖြစ်သည်။ ငွေပေး Live မှ ဝင်ငွေ၏ ၂၀% ကို Royal World ဝန်ဆောင်ခအဖြစ် ဖြတ်မည်။</p><button onclick="startGroupLive()">Live စတင်လွှင့်မယ်</button><p id="hostLiveMessage" class="status"></p></div>
-<h3 class="gold">🔴 ဒီ Group ရဲ့ Live များ</h3><div id="groupLiveList"></div>
-<div id="activeLivePanel" class="card" hidden><h3 id="activeLiveTitle"></h3><p id="activeLivePrice"></p><button id="joinLiveButton" onclick="payAndJoinLive()">Units ပေးပြီး Live ကြည့်မယ်</button><p id="viewerLiveMessage" class="status"></p><div id="groupLiveVideo"></div><button onclick="leaveLive()">Live ထွက်မယ်</button></div></div></section>
-<section id="jobs" class="page"><h2 class="gold">💼 အချိန်ပိုင်းအလုပ်</h2><div class="card"><input id="jobName" placeholder="အလုပ်အမည်"><textarea id="jobDetail" placeholder="အလုပ်အကြောင်းအရာ"></textarea><input id="jobSalary" placeholder="လစာ / ရရှိမည့်ငွေ"><button onclick="createJob()">အလုပ်တင်မယ်</button><p id="jobMessage" class="status"></p></div><div id="jobList"></div></section>
-<section id="units" class="page"><h2 class="gold">🪙 Units</h2><div class="card"><p>လက်ရှိ Units လက်ကျန်</p><h2 id="unitBalance" class="gold">မစစ်ရသေးပါ</h2><p class="small">Units ဝယ်ယူ/ဖြည့်သွင်းမှုကို ငွေပေးချေမှုစနစ် မချိတ်ရသေးပါ။</p><button onclick="loadWallet()">လက်ကျန် ပြန်စစ်မယ်</button></div></section>
-<section id="account" class="page"><h2 class="gold">👤 ကိုယ်ပိုင် Account</h2><div class="card"><p id="userEmail"></p><input id="profileName" placeholder="သင့်အမည်"><button onclick="saveProfile()">အမည်သိမ်းမယ်</button><p id="profileMessage" class="small"></p></div><div class="card"><h3 class="gold">✍️ Post အသစ်တင်ရန်</h3><textarea id="postContent" rows="4" placeholder="ဘာတွေမျှဝေချင်လဲ ရေးပါ..."></textarea><input id="postFile" type="file" accept="image/*,video/*"><button onclick="createPost()">Post တင်မယ်</button><p id="postMessage" class="small"></p></div><div class="card"><h3 class="gold">📰 Post များ</h3><button onclick="loadPosts()">ပြန်ဖတ်မယ်</button><div id="postFeed"></div></div><button onclick="logout()">အကောင့်ထွက်မယ်</button></section>
-</main></div>
+
+<section id="home" class="page active">
+<div class="card">
+<h2 class="gold">မင်္ဂလာပါ 👋</h2>
+<p>Royal World မှ ကြိုဆိုပါတယ်။</p>
+<button onclick="showPage('shop')">ဆိုင်ဖွင့်ရန်</button>
+<button onclick="showPage('account')">Post တင်ရန်</button>
+</div>
+<div class="card">
+<h3 class="gold">🌟 ဝန်ဆောင်မှုများ</h3>
+<p>🛍️ အခမဲ့ဆိုင်ဖွင့်ခြင်း</p>
+<p>🎬 ဗီဒီယိုမျှဝေခြင်း</p>
+<p>🔴 Live လွှင့်ခြင်း</p>
+<p>👥 Group ဖွဲ့ခြင်း</p>
+<p>💼 အလုပ်ရှာခြင်း</p>
+<p>🪙 Units နှင့် Gift</p>
+</div>
+<div class="card">
+<h3 class="gold">📰 နောက်ဆုံး Post များ</h3>
+<div id="homeFeed"></div>
+</div>
+</section>
+
+<section id="shop" class="page">
+<h2 class="gold">🛍️ ဆိုင်နှင့် ပစ္စည်းများ</h2>
+<div class="card">
+<h3>အခမဲ့ဆိုင်ဖွင့်ရန်</h3>
+<input id="shopName" placeholder="ဆိုင်အမည်">
+<textarea id="shopDescription" placeholder="ဆိုင်အကြောင်း"></textarea>
+<button onclick="createShop()">အခမဲ့ဆိုင်ဖွင့်မယ်</button>
+<p id="shopMessage" class="status"></p>
+</div>
+<div class="card">
+<h3>📦 ပစ္စည်းတင်ရန်</h3>
+<select id="shopSelect"><option value="">ဆိုင်ရွေးပါ</option></select>
+<input id="productName" placeholder="ပစ္စည်းအမည်">
+<input id="productPrice" type="number" min="0" placeholder="ဈေးနှုန်း (ကျပ်)">
+<textarea id="productDescription" placeholder="ပစ္စည်းအကြောင်း"></textarea>
+<button onclick="createProduct()">ပစ္စည်းတင်မယ်</button>
+<p id="productMessage" class="status"></p>
+</div>
+<h3 class="gold">🏪 ဆိုင်များ</h3>
+<div id="shopList"></div>
+<h3 class="gold">📦 ပစ္စည်းများ</h3>
+<div id="productList"></div>
+</section>
+
+<section id="video" class="page">
+<h2 class="gold">🎬 ဗီဒီယို</h2>
+<div id="videoFeed"></div>
+</section>
+
+<section id="live" class="page">
+<h2 class="gold">🔴 Live</h2>
+<div class="card">
+<p>Live ကို Group အတွင်းမှ ဖွင့်နိုင်ပါတယ်။</p>
+<button onclick="showPage('group')">Group သို့သွားမယ်</button>
+<p id="liveStatus">Live မဝင်ရသေးပါ။</p>
+<div id="liveVideo"></div>
+<button onclick="leaveLive()">Live ထွက်မယ်</button>
+</div>
+</section>
+
+<section id="group" class="page">
+<div id="groupHome">
+<h2 class="gold">👥 Group</h2>
+<div class="card">
+<h3>Group အသစ်ဖွဲ့ရန်</h3>
+<input id="groupName" placeholder="Group အမည်">
+<textarea id="groupDetail" placeholder="Group အကြောင်းအရာ"></textarea>
+<button onclick="createGroup()">Group ဖွဲ့မယ်</button>
+<p id="groupMessage" class="status"></p>
+</div>
+<h3 class="gold">Group များ (အတွင်းဝင်ရန် နှိပ်ပါ)</h3>
+<div id="groupList"></div>
+</div>
+
+<div id="groupRoom" hidden>
+<button onclick="backToGroups()">← Group စာရင်းသို့</button>
+<h2 class="gold" id="groupRoomTitle">Group</h2>
+<p id="groupRoomDescription"></p>
+
+<div id="hostPanel" class="card" hidden>
+<h3>🔴 Group Live ဖွင့်ရန်</h3>
+<input id="liveTitle" placeholder="Live ခေါင်းစဉ်">
+<input id="livePrice" type="number" min="0" value="0" placeholder="ကြည့်ခ Units (အခမဲ့ဆို 0)">
+<p class="small">ကြည့်ခ 0 ထားလျှင် အခမဲ့ဖြစ်သည်။ ငွေပေး Live မှ ဝင်ငွေ၏ ၂၀% ကို Royal World ဝန်ဆောင်ခအဖြစ် ဖြတ်မည်။</p>
+<button onclick="startGroupLive()">Live စတင်လွှင့်မယ်</button>
+<p id="hostLiveMessage" class="status"></p>
+</div>
+
+<h3 class="gold">🔴 ဒီ Group ရဲ့ Live များ</h3>
+<div id="groupLiveList"></div>
+
+<div id="activeLivePanel" class="card" hidden>
+<h3 id="activeLiveTitle"></h3>
+<p id="activeLivePrice"></p>
+<button id="joinLiveButton" onclick="payAndJoinLive()">Units ပေးပြီး Live ကြည့်မယ်</button>
+<p id="viewerLiveMessage" class="status"></p>
+<div id="groupLiveVideo"></div>
+<button onclick="leaveLive()">Live ထွက်မယ်</button>
+</div>
+</div>
+</section>
+
+<section id="jobs" class="page">
+<h2 class="gold">💼 အချိန်ပိုင်းအလုပ်</h2>
+<div class="card">
+<input id="jobName" placeholder="အလုပ်အမည်">
+<textarea id="jobDetail" placeholder="အလုပ်အကြောင်းအရာ"></textarea>
+<input id="jobSalary" placeholder="လစာ / ရရှိမည့်ငွေ">
+<button onclick="createJob()">အလုပ်တင်မယ်</button>
+<p id="jobMessage" class="status"></p>
+</div>
+<div id="jobList"></div>
+</section>
+
+<section id="units" class="page">
+<h2 class="gold">🪙 Units</h2>
+<div class="card">
+<p>လက်ရှိ Units လက်ကျန်</p>
+<h2 id="unitBalance" class="gold">မစစ်ရသေးပါ</h2>
+<p class="small">Units ဝယ်ယူ/ဖြည့်သွင်းမှုကို ငွေပေးချေမှုစနစ် မချိတ်ရသေးပါ။</p>
+<button onclick="loadWallet()">လက်ကျန် ပြန်စစ်မယ်</button>
+</div>
+</section>
+
+<section id="account" class="page">
+<h2 class="gold">👤 ကိုယ်ပိုင် Account</h2>
+<div class="card">
+<p id="userEmail"></p>
+<input id="profileName" placeholder="သင့်အမည်">
+<button onclick="saveProfile()">အမည်သိမ်းမယ်</button>
+<p id="profileMessage" class="small"></p>
+</div>
+<div class="card">
+<h3 class="gold">✍️ Post အသစ်တင်ရန်</h3>
+<textarea id="postContent" rows="4" placeholder="ဘာတွေမျှဝေချင်လဲ ရေးပါ..."></textarea>
+<input id="postFile" type="file" accept="image/*,video/*">
+<button onclick="createPost()">Post တင်မယ်</button>
+<p id="postMessage" class="small"></p>
+</div>
+<div class="card">
+<h3 class="gold">📰 Post များ</h3>
+<button onclick="loadPosts()">ပြန်ဖတ်မယ်</button>
+<div id="postFeed"></div>
+</div>
+<button onclick="logout()">အကောင့်ထွက်မယ်</button>
+</section>
+
+</main>
+</div>
+
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
 let supabase=null,currentUser=null,profileUsername='Royal World User',currentGroup=null,currentLive=null,liveRoom=null,liveMode=null;
-const $=id=>document.getElementById(id),say=(id,msg)=>{if($(id))$(id).textContent=msg;};
-try{const r=await fetch('/config');if(!r.ok)throw Error('Server Config မရပါ');const c=await r.json();if(!c.supabaseUrl||!c.supabaseAnonKey)throw Error('Supabase setting မပြည့်စုံပါ');supabase=createClient(c.supabaseUrl,c.supabaseAnonKey);const {data:{session}}=await supabase.auth.getSession();if(session)await showApp(session.user);supabase.auth.onAuthStateChange((_e,s)=>{if(s)showApp(s.user);else showLogin();});}catch(e){say('authMessage','ချိတ်ဆက်မှုအမှား: '+e.message);}
-window.signup=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value});say('authMessage',error?error.message:(data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email အတည်ပြုပါ။'));if(data.session)showApp(data.user);};
-window.login=async()=>{const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)say('authMessage',error.message);else showApp(data.user);};
-window.googleLogin=async()=>{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)say('authMessage',error.message);};
-window.logout=async()=>{await leaveLive();await supabase.auth.signOut();};
-function showLogin(){$('authScreen').hidden=false;$('appShell').hidden=true;currentUser=null;}
-async function showApp(u){currentUser=u;$('authScreen').hidden=true;$('appShell').hidden=false;$('userEmail').textContent='Email: '+(u.email||'');await loadProfile();await loadPosts();await loadShops();await loadProducts();await loadGroups();await loadJobs();await loadWallet();}
-async function loadProfile(){const fallback=currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'Royal User';const {data}=await supabase.from('profiles').select('username').eq('id',currentUser.id).maybeSingle();profileUsername=data?.username||fallback;$('profileName').value=profileUsername;}
-window.saveProfile=async()=>{const n=$('profileName').value.trim();if(!n)return say('profileMessage','အမည်ထည့်ပါ။');const {error}=await supabase.from('profiles').upsert({id:currentUser.id,username:n},{onConflict:'id'});say('profileMessage',error?error.message:'အမည်သိမ်းပြီးပါပြီ။');if(!error)profileUsername=n;};
-window.showPage=id=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');if(id==='group')loadGroups();if(id==='shop'){loadShops();loadProducts();}if(id==='jobs')loadJobs();if(id==='video')renderVideo();};
-window.createShop=async()=>{const n=$('shopName').value.trim();if(!n)return say('shopMessage','ဆိုင်အမည်ထည့်ပါ။');const {error}=await supabase.from('rw_shops').insert({owner_id:currentUser.id,shop_name:n,description:$('shopDescription').value.trim()});say('shopMessage',error?error.message:'ဆိုင်ဖွင့်ပြီးပါပြီ။');if(!error){$('shopName').value='';$('shopDescription').value='';loadShops();}};
-async function loadShops(){if(!supabase||!currentUser)return;const {data,error}=await supabase.from('rw_shops').select('id,owner_id,shop_name,description').order('created_at',{ascending:false});$('shopList').replaceChildren();$('shopSelect').replaceChildren(new Option('ဆိုင်ရွေးပါ',''));if(error)return $('shopList').textContent=error.message;(data||[]).forEach(s=>{ $('shopSelect').add(new Option(s.shop_name,s.id));const d=document.createElement('div');d.className='card';d.textContent='🏪 '+s.shop_name+' — '+(s.description||'');$('shopList').append(d);});if(!data?.length)$('shopList').textContent='ဆိုင်မရှိသေးပါ။';}
-window.createProduct=async()=>{const shop=$('shopSelect').value,n=$('productName').value.trim();if(!shop||!n)return say('productMessage','ဆိုင်ရွေးပြီး ပစ္စည်းအမည်ထည့်ပါ။');const price=Number($('productPrice').value||0);const {error}=await supabase.from('rw_products').insert({shop_id:shop,owner_id:currentUser.id,product_name:n,price,description:$('productDescription').value.trim()});say('productMessage',error?error.message:'ပစ္စည်းတင်ပြီးပါပြီ။');if(!error)loadProducts();};
-async function loadProducts(){if(!supabase||!currentUser)return;const {data,error}=await supabase.from('rw_products').select('id,shop_id,product_name,description,price').order('created_at',{ascending:false});$('productList').replaceChildren();if(error)return $('productList').textContent=error.message;const {data:shops}=await supabase.from('rw_shops').select('id,shop_name');const map=Object.fromEntries((shops||[]).map(x=>[x.id,x.shop_name]));(data||[]).forEach(p=>{const d=document.createElement('div');d.className='card';d.textContent=`📦 ${p.product_name} — ${Number(p.price||0).toLocaleString()} ကျပ် | ${map[p.shop_id]||''} ${p.description||''}`;$('productList').append(d);});if(!data?.length)$('productList').textContent='ပစ္စည်းမရှိသေးပါ။';}
-window.createGroup=async()=>{const n=$('groupName').value.trim();if(!n)return say('groupMessage','Group အမည်ထည့်ပါ။');const {error}=await supabase.from('rw_groups').insert({owner_id:currentUser.id,group_name:n,description:$('groupDetail').value.trim()});say('groupMessage',error?error.message:'Group ဖွဲ့ပြီးပါပြီ။');if(!error){$('groupName').value='';$('groupDetail').value='';loadGroups();}};
-async function loadGroups(){if(!supabase||!currentUser)return;const {data,error}=await supabase.from('rw_groups').select('id,owner_id,group_name,description').order('created_at',{ascending:false});$('groupList').replaceChildren();if(error)return $('groupList').textContent=error.message;(data||[]).forEach(g=>{const d=document.createElement('div');d.className='card groupCard';const h=document.createElement('h3');h.className='gold';h.textContent='👥 '+g.group_name;const p=document.createElement('p');p.textContent=g.description||'';const b=document.createElement('button');b.textContent='Group ထဲဝင်မယ်';b.onclick=()=>openGroup(g);d.append(h,p,b);d.onclick=e=>{if(e.target!==b)openGroup(g);};$('groupList').append(d);});if(!data?.length)$('groupList').textContent='Group မရှိသေးပါ။';}
-window.backToGroups=()=>{leaveLive();$('groupHome').hidden=false;$('groupRoom').hidden=true;currentGroup=null;};
-async function openGroup(g){currentGroup=g;$('groupHome').hidden=true;$('groupRoom').hidden=false;$('groupRoomTitle').textContent='👥 '+g.group_name;$('groupRoomDescription').textContent=g.description||'';$('hostPanel').hidden=g.owner_id!==currentUser.id;$('activeLivePanel').hidden=true;await loadGroupLives();}
-async function loadGroupLives(){if(!currentGroup)return;const {data,error}=await supabase.from('rw_live_rooms').select('id,host_id,title,price_units,status,created_at').eq('group_id',currentGroup.id).eq('status','live').order('created_at',{ascending:false});$('groupLiveList').replaceChildren();if(error){$('groupLiveList').textContent='Live စာရင်းဖတ်မရပါ: '+error.message;return;}if(!data?.length){$('groupLiveList').textContent='ဒီ Group မှာ Live မရှိသေးပါ။';return;}data.forEach(l=>{const d=document.createElement('div');d.className='card';const h=document.createElement('h3');h.className='gold';h.textContent='🔴 '+l.title;const p=document.createElement('p');p.textContent=l.price_units===0?'အခမဲ့ Live':'ကြည့်ခ: '+l.price_units+' Units';const b=document.createElement('button');b.textContent='Live ကြည့်ရန်';b.onclick=()=>selectLive(l);d.append(h,p,b);$('groupLiveList').append(d);});}
-window.startGroupLive=async()=>{if(!currentGroup||currentGroup.owner_id!==currentUser.id)return say('hostLiveMessage','Group ပိုင်ရှင်သာ Live ဖွင့်နိုင်ပါတယ်။');const title=$('liveTitle').value.trim()||'Group Live';const price=Number($('livePrice').value||0);if(!Number.isSafeInteger(price)||price<0)return say('hostLiveMessage','Units ဈေးနှုန်း မှန်ကန်စွာထည့်ပါ။');say('hostLiveMessage','Live ဖွင့်နေပါတယ်...');const {data,error}=await supabase.from('rw_live_rooms').insert({group_id:currentGroup.id,host_id:currentUser.id,title,price_units:price,status:'live'}).select().single();if(error)return say('hostLiveMessage','Live ဖွင့်မရပါ: '+error.message);await selectLive(data,true);await loadGroupLives();};
-async function selectLive(l,isHost=false){currentLive=l;$('activeLivePanel').hidden=false;$('activeLiveTitle').textContent='🔴 '+l.title;$('activeLivePrice').textContent=l.price_units===0?'အခမဲ့ Live':'ကြည့်ခ: '+l.price_units+' Units (Royal World ဝန်ဆောင်ခ ၂၀%)';$('joinLiveButton').hidden=isHost||l.host_id===currentUser.id;say('viewerLiveMessage',isHost?'Live လွှင့်နေပါတယ်။': 'Live ကြည့်ရန် ခလုတ်ကိုနှိပ်ပါ။');if(isHost)await connectLive(l.id,true);}
-window.payAndJoinLive=async()=>{if(!currentLive)return;const btn=$('joinLiveButton');btn.disabled=true;say('viewerLiveMessage','Units စစ်ဆေးပြီး ငွေပေးချေနေပါတယ်...');try{if(Number(currentLive.price_units)>0){const {data,error}=await supabase.rpc('rw_pay_for_live',{p_live_id:currentLive.id});if(error)throw error;if(!data?.success)throw Error(data?.message||'ငွေပေးချေမှု မအောင်မြင်ပါ။');}await connectLive(currentLive.id,false);say('viewerLiveMessage','Live ထဲဝင်ပြီးပါပြီ။');}catch(e){say('viewerLiveMessage','Live ဝင်မရပါ: '+e.message);}finally{btn.disabled=false;}};
-async function connectLive(id,isHost){try{await leaveLive();const res=await fetch('/getToken',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room:'rw-'+id,identity:currentUser.id})});const data=await res.json();if(!res.ok)throw Error(data.error||'Live Token မရပါ');const {Room,createLocalTracks}=await import('https://esm.sh/livekit-client');liveRoom=new Room();liveMode=isHost?'host':'viewer';await liveRoom.connect(data.url,data.token);const container=$('groupLiveVideo');container.replaceChildren();if(isHost){const tracks=await createLocalTracks({audio:true,video:true});for(const t of tracks){await liveRoom.localParticipant.publishTrack(t);if(t.kind==='video'){const el=t.attach();el.style.width='100%';container.append(el);}}}liveRoom.on('trackSubscribed',(track)=>{const el=track.attach();el.style.width='100%';el.style.maxHeight='400px';container.append(el);});say('liveStatus',isHost?'Group Live လွှင့်နေပါတယ်။':'Group Live ကြည့်နေပါတယ်။');}catch(e){say(isHost?'hostLiveMessage':'viewerLiveMessage','Live ချိတ်မရပါ: '+e.message);throw e;}}
-window.leaveLive=async()=>{if(liveRoom){await liveRoom.disconnect();liveRoom=null;}if($('groupLiveVideo'))$('groupLiveVideo').replaceChildren();say('liveStatus','Live မှ ထွက်ပြီးပါပြီ။');};
-window.loadWallet=async()=>{if(!currentUser)return;const {data,error}=await supabase.from('rw_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();$('unitBalance').textContent=error?'လက်ကျန်ဖတ်မရပါ':(Number(data?.balance||0).toLocaleString()+' Units');};
-window.createJob=async()=>{const n=$('jobName').value.trim();if(!n)return say('jobMessage','အလုပ်အမည်ထည့်ပါ။');const {error}=await supabase.from('rw_jobs').insert({owner_id:currentUser.id,job_title:n,description:$('jobDetail').value.trim(),salary:$('jobSalary').value.trim()});say('jobMessage',error?error.message:'အလုပ်တင်ပြီးပါပြီ။');if(!error)loadJobs();};
-async function loadJobs(){if(!currentUser)return;const {data,error}=await supabase.from('rw_jobs').select('job_title,description,salary').order('created_at',{ascending:false});$('jobList').replaceChildren();if(error)return $('jobList').textContent=error.message;(data||[]).forEach(j=>{const d=document.createElement('div');d.className='card';d.textContent='💼 '+j.job_title+' — '+(j.description||'')+' | '+(j.salary||'ညှိနှိုင်းရန်');$('jobList').append(d);});}
-window.createPost=async()=>{const content=$('postContent').value.trim(),file=$('postFile').files[0];if(!content&&!file)return say('postMessage','စာသား သို့မဟုတ် ဖိုင်ရွေးပါ။');if(file&&file.size>50*1024*1024)return say('postMessage','ဖိုင် 50 MB အောက်ဖြစ်ရပါမယ်။');say('postMessage','Post တင်နေပါတယ်...');let media_url=null,media_type=null;if(file){media_type=file.type.startsWith('video/')?'video':'image';const path=currentUser.id+'/'+Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await supabase.storage.from('royal-world-media').upload(path,file);if(error)return say('postMessage',error.message);media_url=supabase.storage.from('royal-world-media').getPublicUrl(path).data.publicUrl;}const {error}=await supabase.from('posts').insert({user_id:currentUser.id,content:content||null,media_url,media_type});say('postMessage',error?error.message:'Post တင်ပြီးပါပြီ။');if(!error){$('postContent').value='';$('postFile').value='';loadPosts();}};
-async function loadPosts(){if(!currentUser)return;const {data,error}=await supabase.from('posts').select('id,user_id,content,media_url,media_type,created_at').order('created_at',{ascending:false}).limit(50);$('postFeed').replaceChildren();$('homeFeed').replaceChildren();if(error){$('postFeed').textContent=error.message;return;}(data||[]).forEach(p=>{const card=makePost(p);$('postFeed').append(card);$('homeFeed').append(makePost(p));});renderVideo();}
-function makePost(p){const d=document.createElement('div');d.className='card';const h=document.createElement('b');h.className='gold';h.textContent=p.user_id===currentUser.id?'👤 '+profileUsername:'👤 Royal World အဖွဲ့ဝင်';d.append(h);const t=document.createElement('p');t.textContent=p.content||'';d.append(t);if(p.media_url&&p.media_type==='image'){const im=document.createElement('img');im.src=p.media_url;im.className='postMedia';d.append(im);}if(p.media_url&&p.media_type==='video'){const v=document.createElement('video');v.src=p.media_url;v.controls=true;v.playsInline=true;v.className='postMedia';d.append(v);}if(p.user_id===currentUser.id){const b=document.createElement('button');b.textContent='Post ဖျက်မယ်';b.onclick=async()=>{if(confirm('ဖျက်မှာ သေချာပါသလား။')){await supabase.from('posts').delete().eq('id',p.id);loadPosts();}};d.append(b);}return d;}
-function renderVideo(){const target=$('videoFeed');if(!target)return;target.replaceChildren();document.querySelectorAll('#postFeed video').forEach(v=>target.append(v.cloneNode(true)));if(!target.children.length)target.textContent='ဗီဒီယို Post မရှိသေးပါ။';}
-</script></body></html>
+
+const $=id=>document.getElementById(id);
+const say=(id,msg)=>{if($(id))$(id).textContent=msg;};
+
+try{
+const r=await fetch('/config');
+if(!r.ok)throw Error('Server Config မရပါ');
+const c=await r.json();
+if(!c.supabaseUrl||!c.supabaseAnonKey)throw Error('Supabase setting မပြည့်စုံပါ');
+supabase=createClient(c.supabaseUrl,c.supabaseAnonKey);
+const {data:{session}}=await supabase.auth.getSession();
+if(session)await showApp(session.user);
+supabase.auth.onAuthStateChange((_e,s)=>{
+if(s)showApp(s.user);
+else showLogin();
+});
+}catch(e){
+say('authMessage','ချိတ်ဆက်မှုအမှား: '+e.message);
+}
+
+window.signup=async()=>{
+const {data,error}=await supabase.auth.signUp({
+email:$('email').value.trim(),
+password:$('password').value
+});
+say('authMessage',error?error.message:(data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email အတည်ပြုပါ။'));
+if(data.session)showApp(data.user);
+};
+
+window.login=async()=>{
+const {data,error}=await supabase.auth.signInWithPassword({
+email:$('email').value.trim(),
+password:$('password').value
+});
+if(error)say('authMessage',error.message);
+else showApp(data.user);
+};
+
+window.googleLogin=async()=>{
+const {error}=await supabase.auth.signInWithOAuth({
+provider:'google',
+options:{redirectTo:location.origin}
+});
+if(error)say('authMessage',error.message);
+};
+
+window.logout=async()=>{
+await leaveLive();
+await supabase.auth.signOut();
+};
+
+function showLogin(){
+$('authScreen').hidden=false;
+$('appShell').hidden=true;
+currentUser=null;
+}
+
+async function showApp(u){
+currentUser=u;
+$('authScreen').hidden=true;
+$('appShell').hidden=false;
+$('userEmail').textContent='Email: '+(u.email||'');
+await loadProfile();
+await loadPosts();
+await loadShops();
+await loadProducts();
+await loadGroups();
+await loadJobs();
+await loadWallet();
+}
+
+async function loadProfile(){
+const fallback=currentUser.user_metadata?.full_name||currentUser.email?.split('@')[0]||'Royal User';
+const {data}=await supabase.from('profiles').select('username').eq('id',currentUser.id).maybeSingle();
+profileUsername=data?.username||fallback;
+$('profileName').value=profileUsername;
+}
+
+window.saveProfile=async()=>{
+const n=$('profileName').value.trim();
+if(!n)return say('profileMessage','အမည်ထည့်ပါ။');
+const {error}=await supabase.from('profiles').upsert({id:currentUser.id,username:n},{onConflict:'id'});
+say('profileMessage',error?error.message:'အမည်သိမ်းပြီးပါပြီ။');
+if(!error)profileUsername=n;
+};
+
+window.showPage=id=>{
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$(id).classList.add('active');
+if(id==='group')loadGroups();
+if(id==='shop'){loadShops();loadProducts();}
+if(id==='jobs')loadJobs();
+if(id==='video')renderVideo();
+};
+
+window.createShop=async()=>{
+const n=$('shopName').value.trim();
+if(!n)return say('shopMessage','ဆိုင်အမည်ထည့်ပါ။');
+const {error}=await supabase.from('rw_shops').insert({
+owner_id:currentUser.id,
+shop_name:n,
+description:$('shopDescription').value.trim()
+});
+say('shopMessage',error?error.message:'ဆိုင်ဖွင့်ပြီးပါပြီ။');
+if(!error){
+$('shopName').value='';
+$('shopDescription').value='';
+loadShops();
+}
+};
+
+async function loadShops(){
+if(!supabase||!currentUser)return;
+const {data,error}=await supabase.from('rw_shops').select('id,owner_id,shop_name,description').order('created_at',{ascending:false});
+$('shopList').replaceChildren();
+$('shopSelect').replaceChildren(new Option('ဆိုင်ရွေးပါ',''));
+if(error)return $('shopList').textContent=error.message;
+(data||[]).forEach(s=>{
+$('shopSelect').add(new Option(s.shop_name,s.id));
+const d=document.createElement('div');
+d.className='card';
+d.textContent='🏪 '+s.shop_name+' — '+(s.description||'');
+$('shopList').append(d);
+});
+if(!data?.length)$('shopList').textContent='ဆိုင်မရှိသေးပါ။';
+}
+
+window.createProduct=async()=>{
+const shop=$('shopSelect').value,n=$('productName').value.trim();
+if(!shop||!n)return say('productMessage','ဆိုင်ရွေးပြီး ပစ္စည်းအမည်ထည့်ပါ။');
+const price=Number($('productPrice').value||0);
+const {error}=await supabase.from('rw_products').insert({
+shop_id:shop,
+owner_id:currentUser.id,
+product_name:n,
+price,
+description:$('productDescription').value.trim()
+});
+say('productMessage',error?error.message:'ပစ္စည်းတင်ပြီးပါပြီ။');
+if(!error)loadProducts();
+};
+
+async function loadProducts(){
+if(!supabase||!currentUser)return;
+const {data,error}=await supabase.from('rw_products').select('id,shop_id,product_name,description,price').order('created_at',{ascending:false});
+$('productList').replaceChildren();
+if(error)return $('productList').textContent=error.message;
+const {data:shops}=await supabase.from('rw_shops').select('id,shop_name');
+const map=Object.fromEntries((shops||[]).map(x=>[x.id,x.shop_name]));
+(data||[]).forEach(p=>{
+const d=document.createElement('div');
+d.className='card';
+d.textContent=`📦 ${p.product_name} — ${Number(p.price||0).toLocaleString()} ကျပ် | ${map[p.shop_id]||''} ${p.description||''}`;
+$('productList').append(d);
+});
+if(!data?.length)$('productList').textContent='ပစ္စည်းမရှိသေးပါ။';
+}
+
+window.createGroup=async()=>{
+const n=$('groupName').value.trim();
+if(!n)return say('groupMessage','Group အမည်ထည့်ပါ။');
+const {error}=await supabase.from('rw_groups').insert({
+owner_id:currentUser.id,
+group_name:n,
+description:$('groupDetail').value.trim()
+});
+say('groupMessage',error?error.message:'Group ဖွဲ့ပြီးပါပြီ။');
+if(!error){
+$('groupName').value='';
+$('groupDetail').value='';
+loadGroups();
+}
+};
+
+async function loadGroups(){
+if(!supabase||!currentUser)return;
+const {data,error}=await supabase.from('rw_groups').select('id,owner_id,group_name,description').order('created_at',{ascending:false});
+$('groupList').replaceChildren();
+if(error)return $('groupList').textContent=error.message;
+(data||[]).forEach(g=>{
+const d=document.createElement('div');
+d.className='card groupCard';
+const h=document.createElement('h3');
+h.className='gold';
+h.textContent='👥 '+g.group_name;
+const p=document.createElement('p');
+p.textContent=g.description||'';
+const b=document.createElement('button');
+b.textContent='Group ထဲဝင်မယ်';
+b.onclick=()=>openGroup(g);
+d.append(h,p,b);
+d.onclick=e=>{if(e.target!==b)openGroup(g);};
+$('groupList').append(d);
+});
+if(!data?.length)$('groupList').textContent='Group မရှိသေးပါ။';
+}
+
+window.backToGroups=()=>{
+leaveLive();
+$('groupHome').hidden=false;
+$('groupRoom').hidden=true;
+currentGroup=null;
+};
+
+async function openGroup(g){
+currentGroup=g;
+$('groupHome').hidden=true;
+$('groupRoom').hidden=false;
+$('groupRoomTitle').textContent='👥 '+g.group_name;
+$('groupRoomDescription').textContent=g.description||'';
+$('hostPanel').hidden=g.owner_id!==currentUser.id;
+$('activeLivePanel').hidden=true;
+await loadGroupLives();
+}
+
+async function loadGroupLives(){
+if(!currentGroup)return;
+const {data,error}=await supabase.from('rw_live_rooms').select('id,host_id,title,price_units,status,created_at').eq('group_id',currentGroup.id).eq('status','live').order('created_at',{ascending:false});
+$('groupLiveList').replaceChildren();
+if(error){
+$('groupLiveList').textContent='Live စာရင်းဖတ်မရပါ: '+error.message;
+return;
+}
+if(!data?.length){
+$('groupLiveList').textContent='ဒီ Group မှာ Live မရှိသေးပါ။';
+return;
+}
+data.forEach(l=>{
+const d=document.createElement('div');
+d.className='card';
+const h=document.createElement('h3');
+h.className='gold';
+h.textContent='🔴 '+l.title;
+const p=document.createElement('p');
+p.textContent=Number(l.price_units)===0?'အခမဲ့ Live':'ကြည့်ခ: '+l.price_units+' Units';
+const b=document.createElement('button');
+b.textContent='Live ကြည့်ရန်';
+b.onclick=()=>selectLive(l);
+d.append(h,p,b);
+$('groupLiveList').append(d);
+});
+}
+
+window.startGroupLive=async()=>{
+if(!currentGroup||currentGroup.owner_id!==currentUser.id)return say('hostLiveMessage','Group ပိုင်ရှင်သာ Live ဖွင့်နိုင်ပါတယ်။');
+const title=$('liveTitle').value.trim()||'Group Live';
+const price=Number($('livePrice').value||0);
+if(!Number.isSafeInteger(price)||price<0)return say('hostLiveMessage','Units ဈေးနှုန်း မှန်ကန်စွာထည့်ပါ။');
+say('hostLiveMessage','Live ဖွင့်နေပါတယ်...');
+const {data,error}=await supabase.from('rw_live_rooms').insert({
+group_id:currentGroup.id,
+host_id:currentUser.id,
+title,
+price_units:price,
+status:'live'
+}).select().single();
+if(error)return say('hostLiveMessage','Live ဖွင့်မရပါ: '+error.message);
+await selectLive(data,true);
+await loadGroupLives();
+};
+
+/* Live ရွေးချယ်ခြင်း - အခမဲ့ Live ကို အလိုအလျောက်ချိတ်မည် */
+async function selectLive(l,isHost=false){
+currentLive=l;
+$('activeLivePanel').hidden=false;
+$('activeLiveTitle').textContent='🔴 '+l.title;
+
+$('activeLivePrice').textContent=
+Number(l.price_units)===0
+?'အခမဲ့ Live'
+:'ကြည့်ခ: '+l.price_units+' Units (ဝန်ဆောင်ခ ၂၀%)';
+
+$('joinLiveButton').hidden=isHost||l.host_id===currentUser.id;
+
+if(isHost){
+await connectLive(l.id,true);
+return;
+}
+
+if(Number(l.price_units)===0){
+$('joinLiveButton').hidden=true;
+say('viewerLiveMessage','Live ချိတ်နေပါတယ်...');
+try{
+await connectLive(l.id,false);
+say('viewerLiveMessage','Live ကြည့်နေပါပြီ။');
+}catch(e){
+say('viewerLiveMessage','Live ချိတ်မရပါ: '+e.message);
+}
+}else{
+$('joinLiveButton').hidden=false;
+$('joinLiveButton').textContent='Units ပေးပြီး Live ကြည့်မယ်';
+say('viewerLiveMessage','Units ပေးပြီးမှ Live ကြည့်နိုင်ပါမယ်။');
+}
+}
+
+window.payAndJoinLive=async()=>{
+if(!currentLive)return;
+const btn=$('joinLiveButton');
+btn.disabled=true;
+say('viewerLiveMessage','Units စစ်ဆေးပြီး ငွေပေးချေနေပါတယ်...');
+try{
+if(Number(currentLive.price_units)>0){
+const {data,error}=await supabase.rpc('rw_pay_for_live',{p_live_id:currentLive.id});
+if(error)throw error;
+if(!data?.success)throw Error(data?.message||'ငွေပေးချေမှု မအောင်မြင်ပါ။');
+}
+await connectLive(currentLive.id,false);
+say('viewerLiveMessage','Live ထဲဝင်ပြီးပါပြီ။');
+}catch(e){
+say('viewerLiveMessage','Live ဝင်မရပါ: '+e.message);
+}finally{
+btn.disabled=false;
+}
+};
+
+async function connectLive(id,isHost){
+try{
+await leaveLive();
+const res=await fetch('/getToken',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({room:'rw-'+id,identity:currentUser.id})
+});
+const data=await res.json();
+if(!res.ok)throw Error(data.error||'Live Token မရပါ');
+
+const {Room,createLocalTracks}=await import('https://esm.sh/livekit-client');
+liveRoom=new Room();
+liveMode=isHost?'host':'viewer';
+await liveRoom.connect(data.url,data.token);
+
+const container=$('groupLiveVideo');
+container.replaceChildren();
+
+if(isHost){
+const tracks=await createLocalTracks({audio:true,video:true});
+for(const t of tracks){
+await liveRoom.localParticipant.publishTrack(t);
+if(t.kind==='video'){
+const el=t.attach();
+el.style.width='100%';
+container.append(el);
+}
+}
+}
+
+liveRoom.on('trackSubscribed',(track)=>{
+const el=track.attach();
+el.style.width='100%';
+el.style.maxHeight='400px';
+container.append(el);
+});
+
+say('liveStatus',isHost?'Group Live လွှင့်နေပါတယ်။':'Group Live ကြည့်နေပါတယ်။');
+
+}catch(e){
+say(isHost?'hostLiveMessage':'viewerLiveMessage','Live ချိတ်မရပါ: '+e.message);
+throw e;
+}
+}
+
+window.leaveLive=async()=>{
+if(liveRoom){
+await liveRoom.disconnect();
+liveRoom=null;
+}
+if($('groupLiveVideo'))$('groupLiveVideo').replaceChildren();
+say('liveStatus','Live မှ ထွက်ပြီးပါပြီ။');
+};
+
+window.loadWallet=async()=>{
+if(!currentUser)return;
+const {data,error}=await supabase.from('rw_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();
+$('unitBalance').textContent=error?'လက်ကျန်ဖတ်မရပါ':(Number(data?.balance||0).toLocaleString()+' Units');
+};
+
+window.createJob=async()=>{
+const n=$('jobName').value.trim();
+if(!n)return say('jobMessage','အလုပ်အမည်ထည့်ပါ။');
+const {error}=await supabase.from('rw_jobs').insert({
+owner_id:currentUser.id,
+job_title:n,
+description:$('jobDetail').value.trim(),
+salary:$('jobSalary').value.trim()
+});
+say('jobMessage',error?error.message:'အလုပ်တင်ပြီးပါပြီ။');
+if(!error)loadJobs();
+};
+
+async function loadJobs(){
+if(!currentUser)return;
+const {data,error}=await supabase.from('rw_jobs').select('job_title,description,salary').order('created_at',{ascending:false});
+$('jobList').replaceChildren();
+if(error)return $('jobList').textContent=error.message;
+(data||[]).forEach(j=>{
+const d=document.createElement('div');
+d.className='card';
+d.textContent='💼 '+j.job_title+' — '+(j.description||'')+' | '+(j.salary||'ညှိနှိုင်းရန်');
+$('jobList').append(d);
+});
+}
+
+window.createPost=async()=>{
+const content=$('postContent').value.trim(),file=$('postFile').files[0];
+if(!content&&!file)return say('postMessage','စာသား သို့မဟုတ် ဖိုင်ရွေးပါ။');
+if(file&&file.size>50*1024*1024)return say('postMessage','ဖိုင် 50 MB အောက်ဖြစ်ရပါမယ်။');
+say('postMessage','Post တင်နေပါတယ်...');
+let media_url=null,media_type=null;
+
+if(file){
+media_type=file.type.startsWith('video/')?'video':'image';
+const path=currentUser.id+'/'+Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+const {error}=await supabase.storage.from('royal-world-media').upload(path,file);
+if(error)return say('postMessage',error.message);
+media_url=supabase.storage.from('royal-world-media').getPublicUrl(path).data.publicUrl;
+}
+
+const {error}=await supabase.from('posts').insert({
+user_id:currentUser.id,
+content:content||null,
+media_url,
+media_type
+});
+say('postMessage',error?error.message:'Post တင်ပြီးပါပြီ။');
+if(!error){
+$('postContent').value='';
+$('postFile').value='';
+loadPosts();
+}
+};
+
+async function loadPosts(){
+if(!currentUser)return;
+const {data,error}=await supabase.from('posts').select('id,user_id,content,media_url,media_type,created_at').order('created_at',{ascending:false}).limit(50);
+$('postFeed').replaceChildren();
+$('homeFeed').replaceChildren();
+if(error){
+$('postFeed').textContent=error.message;
+return;
+}
+(data||[]).forEach(p=>{
+const card=makePost(p);
+$('postFeed').append(card);
+$('homeFeed').append(makePost(p));
+});
+renderVideo();
+}
+
+function makePost(p){
+const d=document.createElement('div');
+d.className='card';
+const h=document.createElement('b');
+h.className='gold';
+h.textContent=p.user_id===currentUser.id?'👤 '+profileUsername:'👤 Royal World အဖွဲ့ဝင်';
+d.append(h);
+
+const t=document.createElement('p');
+t.textContent=p.content||'';
+d.append(t);
+
+if(p.media_url&&p.media_type==='image'){
+const im=document.createElement('img');
+im.src=p.media_url;
+im.className='postMedia';
+d.append(im);
+}
+
+if(p.media_url&&p.media_type==='video'){
+const v=document.createElement('video');
+v.src=p.media_url;
+v.controls=true;
+v.playsInline=true;
+v.className='postMedia';
+d.append(v);
+}
+
+if(p.user_id===currentUser.id){
+const b=document.createElement('button');
+b.textContent='Post ဖျက်မယ်';
+b.onclick=async()=>{
+if(confirm('ဖျက်မှာ သေချာပါသလား။')){
+await supabase.from('posts').delete().eq('id',p.id);
+loadPosts();
+}
+};
+d.append(b);
+}
+return d;
+}
+
+function renderVideo(){
+const target=$('videoFeed');
+if(!target)return;
+target.replaceChildren();
+document.querySelectorAll('#postFeed video').forEach(v=>target.append(v.cloneNode(true)));
+if(!target.children.length)target.textContent='ဗီဒီယို Post မရှိသေးပါ။';
+}
+</script>
+</body>
+</html>

@@ -7,416 +7,285 @@
 <title>Royal World</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080808;
- color:#fff;
- font-family:Arial,sans-serif
-}
-header{
- background:linear-gradient(135deg,#17120a,#30220a,#100d08);
- padding:22px 15px;
- text-align:center;
- border-bottom:2px solid #d4af37
-}
-header h1{
- margin:0;
- color:#ffd700;
- text-shadow:0 0 12px #b8860b;
- letter-spacing:2px
-}
-header p{margin:7px 0 0;color:#e6d5a3}
-nav{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:7px;
- padding:10px;
- background:#100e09;
- position:sticky;
- top:0;
- z-index:5;
- border-bottom:1px solid #8b7025
-}
-nav button,.btn{
- background:linear-gradient(135deg,#b8860b,#ffdf70,#a87908);
- color:#171006;
- border:1px solid #ffe49a;
- border-radius:9px;
- padding:12px 5px;
- font-weight:bold
-}
-nav button.active{
- background:#fff0ad;
- color:#4b3300;
- box-shadow:0 0 12px #d4af37
-}
-main{padding:14px;max-width:850px;margin:auto}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+[hidden]{display:none!important}
+header{background:#15110a;padding:18px;text-align:center;border-bottom:1px solid #b58b32}
+h1,.gold{color:#e8bd55}
+button{background:linear-gradient(135deg,#f4d477,#a87920);color:#160f04;border:0;border-radius:9px;padding:12px;font-weight:bold;margin:4px}
+input,textarea{width:100%;padding:13px;margin:7px 0;background:#171717;color:white;border:1px solid #8d6b2b;border-radius:8px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#111;padding:8px}
+nav button{flex:1;min-width:75px}
+section{padding:16px}
+.card{background:#171717;border:1px solid #705522;border-radius:12px;padding:15px;margin:12px 0}
 .page{display:none}
 .page.active{display:block}
-.card{
- background:linear-gradient(145deg,#211b10,#11100c);
- border:1px solid #9c792b;
- border-radius:14px;
- padding:15px;
- margin:12px 0;
- box-shadow:0 3px 14px #000
-}
-h2{color:#ffd700}
-input,textarea,select{
- width:100%;
- padding:12px;
- margin:6px 0;
- border:1px solid #b8953b;
- border-radius:8px;
- background:#f8f1df;
- color:#171006
-}
-button{cursor:pointer}
-.btn{
- width:100%;
- margin:6px 0;
- padding:13px
-}
-.small{color:#d3c49a;font-size:13px}
-#videos{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
- gap:8px
-}
-video{width:100%;border-radius:10px;background:#000}
-#messages{
- max-height:200px;
- overflow:auto
-}
-.message{
- padding:8px;
- border-bottom:1px solid #8b7025
-}
-.product{
- background:#211b10;
- border:1px solid #806323;
- padding:12px;
- border-radius:10px;
- margin:8px 0
-}
-footer{
- text-align:center;
- padding:25px;
- color:#d4af37
-}
+#authScreen{max-width:420px;margin:60px auto;padding:20px;text-align:center}
+#authScreen h1{font-size:32px}
+.small{color:#bbb;font-size:13px}
 </style>
-
 </head>
 <body>
 
+<div id="authScreen">
+  <h1>👑 ROYAL WORLD</h1>
+  <p class="gold">ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+  <div class="card">
+    <h3>အကောင့်ဝင်ရန် / အသစ်ဖွင့်ရန်</h3>
+    <input id="email" type="email" placeholder="Email လိပ်စာ">
+    <input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
+    <button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button>
+    <button onclick="login()">အကောင့်ဝင်မယ်</button>
+    <p id="authMessage" class="small"></p>
+  </div>
+</div>
+
+<div id="appShell" hidden>
 <header>
-<h1>👑 ROYAL WORLD</h1>
-<p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+  <h1>👑 ROYAL WORLD</h1>
+  <p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
 </header>
 
 <nav>
-<button class="active" onclick="showPage('home',this)">🏠 မူလ</button>
-<button onclick="showPage('shop',this)">🛍️ ဆိုင်</button>
-<button onclick="showPage('video',this)">🎬 ဗီဒီယို</button>
-<button onclick="showPage('live',this)">🔴 Live</button>
-<button onclick="showPage('group',this)">👥 Group</button>
-<button onclick="showPage('jobs',this)">💼 အလုပ်</button>
-<button onclick="showPage('units',this)">🪙 Units</button>
-<button onclick="showPage('profile',this)">👤 အကောင့်</button>
+<button onclick="showPage('home')">🏠 မူလ</button>
+<button onclick="showPage('shop')">🛍️ ဆိုင်</button>
+<button onclick="showPage('video')">🎬 ဗီဒီယို</button>
+<button onclick="showPage('live')">🔴 Live</button>
+<button onclick="showPage('group')">👥 Group</button>
+<button onclick="showPage('jobs')">💼 အလုပ်</button>
+<button onclick="showPage('units')">🪙 Units</button>
+<button onclick="showPage('account')">👤 အကောင့်</button>
 </nav>
 
 <main>
-
 <section id="home" class="page active">
-<div class="card">
-<h2>မင်္ဂလာပါ 👋</h2>
-<p>Royal World မှ ကြိုဆိုပါတယ်။</p>
-<p>ဈေးဝယ်၊ ဗီဒီယိုကြည့်၊ Live ကြည့်ပြီး အတူတူချိတ်ဆက်လိုက်ပါ။</p>
-</div>
-<div class="card">
-<h2>🌟 အဓိကဝန်ဆောင်မှုများ</h2>
-<p>🛍️ လူတိုင်း အခမဲ့ဆိုင်ဖွင့်နိုင်မယ်။</p>
-<p>🎬 ဗီဒီယိုတင်ပြီး မျှဝေနိုင်မယ်။</p>
-<p>🔴 Live လွှင့်ပြီး အတူတူစကားပြောနိုင်မယ်။</p>
-<p>👥 Group ဖွဲ့ပြီး ဓာတ်ပုံမျှဝေနိုင်မယ်။</p>
-<p>💼 အချိန်ပိုင်းအလုပ်များ ရှာနိုင်မယ်။</p>
-<p>🪙 Units နှင့် Gift စနစ် ပါဝင်မယ်။</p>
-</div>
-<div class="card">
-<h2>📢 အသိပေးချက်</h2>
-<p id="notice">Royal World မှ ကြိုဆိုပါတယ်။</p>
-</div>
+  <div class="card">
+    <h2 class="gold">မင်္ဂလာပါ 👋</h2>
+    <p>Royal World မှ ကြိုဆိုပါတယ်။</p>
+    <p>ဈေးဝယ်၊ ဗီဒီယိုကြည့်၊ Live ကြည့်ပြီး အတူတူချိတ်ဆက်လိုက်ပါ။</p>
+  </div>
+  <div class="card">
+    <h3 class="gold">🌟 အဓိကဝန်ဆောင်မှုများ</h3>
+    <p>🛍️ လူတိုင်း အခမဲ့ဆိုင်ဖွင့်နိုင်မယ်။</p>
+    <p>🎬 ဗီဒီယိုတင်ပြီး မျှဝေနိုင်မယ်။</p>
+    <p>🔴 Live လွှင့်ပြီး အတူတူစကားပြောနိုင်မယ်။</p>
+    <p>👥 Group ဖွဲ့ပြီး ဓာတ်ပုံမျှဝေနိုင်မယ်။</p>
+    <p>💼 အချိန်ပိုင်းအလုပ်များ ရှာနိုင်မယ်။</p>
+    <p>🪙 Units နှင့် Gift စနစ် ပါဝင်မယ်။</p>
+  </div>
+  <div class="card">
+    <h3 class="gold">📢 အသိပေးချက်</h3>
+    <p>Royal World မှ ကြိုဆိုပါတယ်။</p>
+  </div>
+  <center>👑 Royal World © 2026</center>
 </section>
 
 <section id="shop" class="page">
-<h2>🛍️ ဈေးဆိုင်</h2>
-<div class="card">
-<h3>အခမဲ့ ဆိုင်ဖွင့်ရန်</h3>
-<input id="shopName" placeholder="ဆိုင်အမည်">
-<input id="sellerName" placeholder="ပိုင်ရှင်အမည်">
-<button class="btn" onclick="openShop()">ဆိုင်ဖွင့်မယ်</button>
-<p id="shopStatus" class="small"></p>
-</div>
-<div class="card">
-<h3>ပစ္စည်းရောင်းရန်</h3>
-<input id="itemName" placeholder="ပစ္စည်းအမည်">
-<input id="itemPrice" type="number" placeholder="ဈေးနှုန်း">
-<input id="itemPhone" placeholder="ဆက်သွယ်ရန် ဖုန်း">
-<button class="btn" onclick="addProduct()">ပစ္စည်းတင်မယ်</button>
-</div>
-<h3>ရောင်းချနေသော ပစ္စည်းများ</h3>
-<div id="products"></div>
+  <h2 class="gold">🛍️ ဆိုင်</h2>
+  <div class="card">
+    <h3>အခမဲ့ဆိုင်ဖွင့်ရန်</h3>
+    <input id="shopName" placeholder="ဆိုင်အမည်">
+    <input id="productName" placeholder="ပစ္စည်းအမည်">
+    <input id="productPrice" placeholder="ဈေးနှုန်း">
+    <button onclick="addItem('shopList','productName','productPrice')">ပစ္စည်းတင်မယ်</button>
+  </div>
+  <div id="shopList"></div>
 </section>
 
 <section id="video" class="page">
-<h2>🎬 ဗီဒီယို</h2>
-<div class="card">
-<h3>ဗီဒီယိုတင်ရန်</h3>
-<input id="videoFile" type="file" accept="video/*">
-<button class="btn" onclick="previewVideo()">တင်ကြည့်မယ်</button>
-<div id="videoPreview"></div>
-<p class="small">လက်ရှိတွင် ဒီဖုန်းပေါ်၌သာ အစမ်းကြည့်နိုင်သည်။ အများသို့တင်ရန် Video Storage ချိတ်ဆက်ရမည်။</p>
-</div>
+  <h2 class="gold">🎬 ဗီဒီယို</h2>
+  <div class="card">
+    <input type="file" id="videoFile" accept="video/*">
+    <button onclick="previewVideo()">ဗီဒီယိုကြည့်မယ်</button>
+    <div id="videoPreview"></div>
+  </div>
 </section>
 
 <section id="live" class="page">
-<h2>🔴 Royal World Live</h2>
-<div class="card">
-<p id="liveCount">👥 Live ထဲရှိသူ: 0 ယောက်</p>
-<input id="room" value="royal-room" placeholder="Room Name">
-<input id="name" placeholder="သင့်အမည်">
-<button class="btn" id="join">Join Live</button>
-<button class="btn" id="leave">Leave Live</button>
-<div id="videos"></div>
-</div>
-<div class="card">
-<h3>💬 Live Chat</h3>
-<div id="messages"></div>
-<input id="chatInput" placeholder="စာရိုက်ပါ">
-<button class="btn" id="send">ပို့မယ်</button>
-</div>
-<p class="small">Live ဝန်ဆောင်မှုသည် လက်ရှိ LiveKit Server ကို အသုံးပြုသည်။</p>
+  <h2 class="gold">🔴 Live</h2>
+  <div class="card">
+    <input id="liveRoom" placeholder="Live Room အမည်">
+    <input id="liveName" placeholder="သင့်အမည်">
+    <button onclick="joinLive()">Live ဝင်မယ်</button>
+    <button onclick="leaveLive()">Live ထွက်မယ်</button>
+    <p id="liveStatus">Live မဝင်ရသေးပါ။</p>
+    <div id="liveVideo"></div>
+  </div>
 </section>
 
 <section id="group" class="page">
-<h2>👥 Group</h2>
-<div class="card">
-<h3>Group ဖွဲ့ရန်</h3>
-<input id="groupName" placeholder="Group အမည်">
-<button class="btn" onclick="createGroup()">Group ဖွဲ့မယ်</button>
-<div id="groups"></div>
-</div>
-<div class="card">
-<h3>Group စာပို့ရန်</h3>
-<input id="groupMessage" placeholder="စာရိုက်ပါ">
-<button class="btn" onclick="sendGroup()">ပို့မယ်</button>
-<div id="groupChat"></div>
-</div>
-<div class="card">
-<h3>ဓာတ်ပုံတင်ရန်</h3>
-<input type="file" accept="image/*" id="groupPhoto">
-<button class="btn" onclick="previewPhoto()">ဓာတ်ပုံကြည့်မယ်</button>
-<div id="photoPreview"></div>
-</div>
+  <h2 class="gold">👥 Group</h2>
+  <div class="card">
+    <input id="groupName" placeholder="Group အမည်">
+    <button onclick="addText('groupList','groupName')">Group ဖွဲ့မယ်</button>
+  </div>
+  <div id="groupList"></div>
 </section>
 
 <section id="jobs" class="page">
-<h2>💼 အချိန်ပိုင်းအလုပ်များ</h2>
-<div class="card">
-<h3>အလုပ်ကြော်ငြာတင်ရန်</h3>
-<input id="jobTitle" placeholder="အလုပ်အမည်">
-<input id="jobPay" placeholder="လစာ / အခကြေးငွေ">
-<input id="jobContact" placeholder="ဆက်သွယ်ရန်">
-<button class="btn" onclick="addJob()">အလုပ်တင်မယ်</button>
-</div>
-<div id="jobList"></div>
+  <h2 class="gold">💼 အချိန်ပိုင်းအလုပ်</h2>
+  <div class="card">
+    <input id="jobName" placeholder="အလုပ်အမည်">
+    <textarea id="jobDetail" placeholder="အလုပ်အကြောင်းအရာ"></textarea>
+    <button onclick="addText('jobList','jobName','jobDetail')">အလုပ်တင်မယ်</button>
+  </div>
+  <div id="jobList"></div>
 </section>
 
 <section id="units" class="page">
-<h2>🪙 Units & Gifts</h2>
-<div class="card">
-<h3>သင့် Units</h3>
-<p id="unitBalance">0 Units</p>
-<p class="small">ဒီနေရာသည် အစမ်းပြသမှုသာဖြစ်ပြီး အမှန်တကယ်ငွေဖြည့်ခြင်း မလုပ်နိုင်သေးပါ။</p>
-</div>
-<div class="card">
-<h3>🎁 Gift</h3>
-<select id="gift">
-<option value="10">🌹 Rose - 10 Units</option>
-<option value="50">💎 Diamond - 50 Units</option>
-<option value="100">👑 Crown - 100 Units</option>
-</select>
-<input id="giftHost" placeholder="Gift ပေးမည့် Live Host အမည်">
-<button class="btn" onclick="sendGift()">Gift ပေးမယ် (Demo)</button>
-<p id="giftStatus"></p>
-</div>
+  <h2 class="gold">🪙 Units & Gift</h2>
+  <div class="card">
+    <p>Units နှင့် Gift စနစ်</p>
+    <p>ဒီနေရာမှာ Units ဝယ်ယူခြင်း၊ Gift ပို့ခြင်းတို့ကို နောက်ပိုင်း ငွေပေးချေမှုစနစ်နဲ့ ချိတ်ဆက်မယ်။</p>
+    <p class="small">လက်ရှိမှာ ငွေပေးချေမှု မဖွင့်ရသေးပါ။</p>
+  </div>
 </section>
 
-<section id="profile" class="page">
-<h2>👤 ကျွန်ုပ်၏အကောင့်</h2>
-<div class="card">
-<input id="profileName" placeholder="သင့်အမည်">
-<input id="profilePhone" placeholder="ဖုန်းနံပါတ်">
-<button class="btn" onclick="saveProfile()">သိမ်းမယ်</button>
-<p id="profileStatus"></p>
-</div>
+<section id="account" class="page">
+  <h2 class="gold">👤 အကောင့်</h2>
+  <div class="card">
+    <p id="userEmail"></p>
+    <button onclick="logout()">အကောင့်ထွက်မယ်</button>
+  </div>
 </section>
-
 </main>
+</div>
 
-<footer>👑 Royal World © 2026</footer>
+<script type="module">
+import {createClient} from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-<script>
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
+let supabase;
+let currentUser=null;
+
+const msg=document.getElementById('authMessage');
+
+try{
+  const response=await fetch('/config');
+  if(!response.ok) throw new Error('Config မရပါ');
+  const config=await response.json();
+  if(!config.supabaseUrl || !config.supabaseAnonKey)
+    throw new Error('Supabase setting မပြည့်စုံပါ');
+
+  supabase=createClient(config.supabaseUrl,config.supabaseAnonKey);
+
+  const {data:{session},error}=await supabase.auth.getSession();
+  if(error) throw error;
+  if(session) showApp(session.user);
+
+  supabase.auth.onAuthStateChange((_event,session)=>{
+    if(session) showApp(session.user);
+    else showLogin();
+  });
+}catch(e){
+  msg.textContent='ချိတ်ဆက်မှု အမှား: '+e.message;
 }
 
-function openShop(){
- let n=document.getElementById('shopName').value.trim();
- let s=document.getElementById('sellerName').value.trim();
- if(!n||!s)return alert('ဆိုင်အမည်နှင့် ပိုင်ရှင်အမည် ဖြည့်ပါ');
- document.getElementById('shopStatus').textContent='ဆိုင်ဖွင့်ရန် အချက်အလက်: '+n+' / '+s;
+window.signup=async()=>{
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  if(!email || password.length<6){
+    msg.textContent='Email ထည့်ပါ။ Password အနည်းဆုံး ၆ လုံးရှိရပါမယ်။';
+    return;
+  }
+  msg.textContent='အကောင့်ဖွင့်နေပါတယ်...';
+  const {data,error}=await supabase.auth.signUp({email,password});
+  if(error){msg.textContent=error.message;return;}
+  msg.textContent=data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email ထဲက အတည်ပြုလင့်ကို နှိပ်ပါ။';
+  if(data.session) showApp(data.session.user);
+};
+
+window.login=async()=>{
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  msg.textContent='အကောင့်ဝင်နေပါတယ်...';
+  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){msg.textContent=error.message;return;}
+  showApp(data.user);
+};
+
+window.logout=async()=>{
+  await supabase.auth.signOut();
+};
+
+function showApp(user){
+  currentUser=user;
+  document.getElementById('authScreen').hidden=true;
+  document.getElementById('appShell').hidden=false;
+  document.getElementById('userEmail').textContent='Email: '+user.email;
 }
-function addProduct(){
- let n=document.getElementById('itemName').value.trim();
- let p=document.getElementById('itemPrice').value;
- let phone=document.getElementById('itemPhone').value.trim();
- if(!n||!p)return alert('ပစ္စည်းအမည်နှင့် ဈေးနှုန်း ဖြည့်ပါ');
- let d=document.createElement('div');
- d.className='product';
- d.textContent=n+' — '+p+' ကျပ် | ဆက်သွယ်ရန်: '+phone;
- document.getElementById('products').prepend(d);
+function showLogin(){
+  document.getElementById('authScreen').hidden=false;
+  document.getElementById('appShell').hidden=true;
 }
-function previewVideo(){
- let f=document.getElementById('videoFile').files[0];
- if(!f)return alert('ဗီဒီယိုရွေးပါ');
- let v=document.createElement('video');
- v.controls=true;v.src=URL.createObjectURL(f);
- let box=document.getElementById('videoPreview');
- box.innerHTML='';box.appendChild(v);
-}
-function createGroup(){
- let n=document.getElementById('groupName').value.trim();
- if(!n)return alert('Group အမည်ဖြည့်ပါ');
- let d=document.createElement('div');d.className='product';d.textContent='👥 '+n;
- document.getElementById('groups').appendChild(d);
- document.getElementById('groupName').value='';
-}
-function sendGroup(){
- let m=document.getElementById('groupMessage').value.trim();
- if(!m)return;
- let d=document.createElement('div');d.className='message';d.textContent=m;
- document.getElementById('groupChat').appendChild(d);
- document.getElementById('groupMessage').value='';
-}
-function previewPhoto(){
- let f=document.getElementById('groupPhoto').files[0];
- if(!f)return alert('ဓာတ်ပုံရွေးပါ');
- let img=document.createElement('img');
- img.src=URL.createObjectURL(f);img.style.width='100%';
- document.getElementById('photoPreview').innerHTML='';
- document.getElementById('photoPreview').appendChild(img);
-}
-function addJob(){
- let n=document.getElementById('jobTitle').value.trim();
- let p=document.getElementById('jobPay').value.trim();
- let c=document.getElementById('jobContact').value.trim();
- if(!n)return alert('အလုပ်အမည်ဖြည့်ပါ');
- let d=document.createElement('div');d.className='product';
- d.textContent=n+' | '+p+' | '+c;
- document.getElementById('jobList').prepend(d);
-}
-function sendGift(){
- let host=document.getElementById('giftHost').value.trim();
- if(!host)return alert('Host အမည်ဖြည့်ပါ');
- document.getElementById('giftStatus').textContent='Gift ပေးမှုကို Demo အဖြစ် မှတ်သားထားသည်။';
-}
-function saveProfile(){
- let n=document.getElementById('profileName').value.trim();
- if(!n)return alert('အမည်ဖြည့်ပါ');
- document.getElementById('profileStatus').textContent='အချက်အလက် ဖြည့်သွင်းပြီးပါပြီ။';
-}
+window.showPage=(id)=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+};
+window.addItem=(listId,nameId,priceId)=>{
+  const name=document.getElementById(nameId).value.trim();
+  const price=document.getElementById(priceId).value.trim();
+  if(!name)return alert('ပစ္စည်းအမည်ထည့်ပါ');
+  const card=document.createElement('div');
+  card.className='card';
+  card.textContent=name+(price?' - '+price:'');
+  document.getElementById(listId).prepend(card);
+};
+window.addText=(listId,nameId,detailId)=>{
+  const name=document.getElementById(nameId).value.trim();
+  if(!name)return alert('အမည်ထည့်ပါ');
+  const card=document.createElement('div');
+  card.className='card';
+  card.textContent=name+(detailId?' - '+document.getElementById(detailId).value:'');
+  document.getElementById(listId).prepend(card);
+};
+window.previewVideo=()=>{
+  const file=document.getElementById('videoFile').files[0];
+  if(!file)return alert('ဗီဒီယိုရွေးပါ');
+  const url=URL.createObjectURL(file);
+  document.getElementById('videoPreview').innerHTML='';
+  const v=document.createElement('video');
+  v.src=url;v.controls=true;v.style.width='100%';
+  document.getElementById('videoPreview').appendChild(v);
+};
 </script>
 
 <script type="module">
-import {Room,RoomEvent,Track} from
-'https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.esm.mjs';
+import {Room,createLocalTracks} from
+'https://esm.sh/livekit-client';
 
-let liveRoom=null;
-let myName='';
-const videos=document.getElementById('videos');
-const messages=document.getElementById('messages');
-const count=document.getElementById('liveCount');
-
-function updateCount(){
- if(!liveRoom){count.textContent='👥 Live ထဲရှိသူ: 0 ယောက်';return;}
- count.textContent='👥 Live ထဲရှိသူ: '+(liveRoom.remoteParticipants.size+1)+' ယောက်';
-}
-function showMessage(name,message){
- let d=document.createElement('div');d.className='message';
- d.textContent=name+': '+message;messages.appendChild(d);
- messages.scrollTop=messages.scrollHeight;
-}
-document.getElementById('join').onclick=async()=>{
- try{
-  if(liveRoom)return;
-  const roomName=document.getElementById('room').value.trim();
-  myName=document.getElementById('name').value.trim();
-  if(!roomName||!myName)return alert('အမည်နှင့် Room ဖြည့်ပါ');
-  const response=await fetch('/getToken',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({roomName,participantName:myName})
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'Token မရပါ');
-  liveRoom=new Room();
-  liveRoom.on(RoomEvent.ParticipantConnected,updateCount);
-  liveRoom.on(RoomEvent.ParticipantDisconnected,updateCount);
-  liveRoom.on(RoomEvent.TrackSubscribed,(track)=>{
-   const el=track.attach();videos.appendChild(el);
-  });
-  liveRoom.on(RoomEvent.TrackUnsubscribed,track=>{
-   track.detach().forEach(el=>el.remove());
-  });
-  liveRoom.on(RoomEvent.DataReceived,payload=>{
-   try{
-    const d=JSON.parse(new TextDecoder().decode(payload));
-    showMessage(d.name,d.message);
-   }catch(e){console.log(e);}
-  });
-  await liveRoom.connect(data.url,data.token);
-  await liveRoom.localParticipant.setCameraEnabled(true);
-  await liveRoom.localParticipant.setMicrophoneEnabled(true);
-  const camera=liveRoom.localParticipant.getTrackPublication(Track.Source.Camera);
-  if(camera&&camera.track){
-   const v=camera.track.attach();v.autoplay=true;v.playsInline=true;v.muted=true;videos.appendChild(v);
+let room=null;
+window.joinLive=async()=>{
+  const roomName=document.getElementById('liveRoom').value.trim();
+  const identity=document.getElementById('liveName').value.trim()||'Guest';
+  if(!roomName)return alert('Room အမည်ထည့်ပါ');
+  try{
+    const res=await fetch('/getToken',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({room:roomName,identity})
+    });
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||'Token မရပါ');
+    room=new Room();
+    await room.connect(data.url,data.token);
+    const tracks=await createLocalTracks({audio:true,video:true});
+    for(const track of tracks)await room.localParticipant.publishTrack(track);
+    document.getElementById('liveStatus').textContent='Live ချိတ်ဆက်ပြီးပါပြီ။';
+    room.on('trackSubscribed',(track)=>{
+      if(track.kind==='video'){
+        const el=track.attach();
+        el.style.width='100%';
+        document.getElementById('liveVideo').appendChild(el);
+      }
+    });
+  }catch(e){
+    document.getElementById('liveStatus').textContent='Live အမှား: '+e.message;
   }
-  updateCount();alert('Royal World Live Connected!');
- }catch(e){
-  alert('Live Error: '+e.message);
-  if(liveRoom){await liveRoom.disconnect();liveRoom=null;}
-  videos.innerHTML='';updateCount();
- }
 };
-document.getElementById('send').onclick=async()=>{
- const input=document.getElementById('chatInput');
- const message=input.value.trim();
- if(!liveRoom||!message)return alert('Live ဝင်ပြီးမှ စာပို့နိုင်ပါတယ်');
- const payload=new TextEncoder().encode(JSON.stringify({name:myName,message}));
- try{
-  await liveRoom.localParticipant.publishData(payload,{reliable:true});
-  showMessage(myName,message);input.value='';
- }catch(e){alert('စာပို့မရပါ: '+e.message);}
-};
-document.getElementById('leave').onclick=async()=>{
- if(liveRoom){
-  await liveRoom.disconnect();liveRoom=null;
-  videos.innerHTML='';updateCount();alert('Live မှ ထွက်ပြီးပါပြီ');
- }
+window.leaveLive=async()=>{
+  if(room){await room.disconnect();room=null;}
+  document.getElementById('liveStatus').textContent='Live မှ ထွက်ပြီးပါပြီ။';
+  document.getElementById('liveVideo').innerHTML='';
 };
 </script>
 </body>

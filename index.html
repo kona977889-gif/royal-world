@@ -11,7 +11,7 @@ body {
   color:white;
   font-family:Arial;
   text-align:center;
-  padding:20px;
+  padding:15px;
 }
 input,button {
   padding:13px;
@@ -24,16 +24,16 @@ button {
   color:white;
   font-weight:bold;
 }
-video {
-  width:100%;
-  max-width:500px;
-  background:#222;
-  border-radius:12px;
-  margin:8px;
-}
 #videos {
   display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
   gap:10px;
+  margin-top:20px;
+}
+video {
+  width:100%;
+  background:#222;
+  border-radius:12px;
 }
 </style>
 </head>
@@ -52,74 +52,79 @@ video {
 <div id="videos"></div>
 
 <script type="module">
-import {
-  Room,
-  RoomEvent
-} from "https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.esm.mjs";
+import { Room, RoomEvent, Track } from
+"https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.esm.mjs";
 
 let liveRoom;
-
 const videos = document.getElementById("videos");
 
 document.getElementById("join").onclick = async () => {
   try {
-    const roomName = document.getElementById("room").value;
-    const participantName = document.getElementById("name").value;
+    if (liveRoom) return;
+
+    const roomName = document.getElementById("room").value.trim();
+    const participantName = document.getElementById("name").value.trim();
 
     if (!roomName || !participantName) {
       alert("Name and Room required");
       return;
     }
 
-    const response = await fetch(
-      "/getToken",
-      {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          roomName,
-          participantName
-        })
-      }
-    );
+    const response = await fetch("/getToken", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({roomName, participantName})
+    });
 
     const data = await response.json();
-
     if (!response.ok) throw new Error(data.error);
 
     liveRoom = new Room();
 
-    liveRoom.on(RoomEvent.TrackSubscribed,
-      (track, publication, participant) => {
-        const element = track.attach();
-        element.dataset.participant = participant.identity;
-        videos.appendChild(element);
-      }
-    );
+    liveRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+      const element = track.attach();
+      element.dataset.participant = participant.identity;
+      videos.appendChild(element);
+    });
 
-    liveRoom.on(RoomEvent.TrackUnsubscribed,
-      track => {
-        track.detach().forEach(el => el.remove());
-      }
-    );
+    liveRoom.on(RoomEvent.TrackUnsubscribed, track => {
+      track.detach().forEach(el => el.remove());
+    });
 
     await liveRoom.connect(data.url, data.token);
 
     await liveRoom.localParticipant.setCameraEnabled(true);
     await liveRoom.localParticipant.setMicrophoneEnabled(true);
 
+    const camera = liveRoom.localParticipant.getTrackPublication(
+      Track.Source.Camera
+    );
+
+    if (camera && camera.track) {
+      const video = camera.track.attach();
+      video.autoplay = true;
+      video.playsInline = true;
+      video.muted = true;
+      videos.appendChild(video);
+    }
+
     alert("Royal World Live Connected!");
 
   } catch (error) {
     alert("Live Error: " + error.message);
+    if (liveRoom) {
+      await liveRoom.disconnect();
+      liveRoom = null;
+    }
+    videos.innerHTML = "";
   }
 };
 
 document.getElementById("leave").onclick = async () => {
   if (liveRoom) {
     await liveRoom.disconnect();
-    videos.innerHTML = "";
     liveRoom = null;
+    videos.innerHTML = "";
     alert("Live disconnected");
   }
 };

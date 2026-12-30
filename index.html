@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="my">
 <head>
@@ -22,28 +23,31 @@ section{padding:16px}
 #authScreen h1{font-size:32px}
 .small{color:#bbb;font-size:13px}
 .googleBtn{background:#fff;color:#222;width:95%}
+.postMedia{width:100%;max-height:450px;object-fit:contain;border-radius:9px;margin-top:10px;background:#000}
+.postText{white-space:pre-wrap;overflow-wrap:anywhere}
+.postDate{color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
 
 <div id="authScreen">
-  <h1>👑 ROYAL WORLD</h1>
-  <p class="gold">ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
-  <div class="card">
-    <h3>အကောင့်ဝင်ရန် / အသစ်ဖွင့်ရန်</h3>
-    <input id="email" type="email" placeholder="Email လိပ်စာ">
-    <input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
-    <button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button>
-    <button onclick="login()">အကောင့်ဝင်မယ်</button>
-    <button class="googleBtn" onclick="googleLogin()">Google နဲ့ အကောင့်ဝင်မယ်</button>
-    <p id="authMessage" class="small"></p>
-  </div>
+<h1>👑 ROYAL WORLD</h1>
+<p class="gold">ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+<div class="card">
+<h3>အကောင့်ဝင်ရန် / အသစ်ဖွင့်ရန်</h3>
+<input id="email" type="email" placeholder="Email လိပ်စာ">
+<input id="password" type="password" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
+<button onclick="signup()">အကောင့်အသစ်ဖွင့်မယ်</button>
+<button onclick="login()">အကောင့်ဝင်မယ်</button>
+<button class="googleBtn" onclick="googleLogin()">Google နဲ့ အကောင့်ဝင်မယ်</button>
+<p id="authMessage" class="small"></p>
+</div>
 </div>
 
 <div id="appShell" hidden>
 <header>
-  <h1>👑 ROYAL WORLD</h1>
-  <p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
+<h1>👑 ROYAL WORLD</h1>
+<p>ဈေးဝယ် • ဗီဒီယို • Live • မိတ်ဆွေများ</p>
 </header>
 
 <nav>
@@ -59,94 +63,113 @@ section{padding:16px}
 
 <main>
 <section id="home" class="page active">
-  <div class="card">
-    <h2 class="gold">မင်္ဂလာပါ 👋</h2>
-    <p>Royal World မှ ကြိုဆိုပါတယ်။</p>
-    <p>ဈေးဝယ်၊ ဗီဒီယိုကြည့်၊ Live ကြည့်ပြီး အတူတူချိတ်ဆက်လိုက်ပါ။</p>
-  </div>
-  <div class="card">
-    <h3 class="gold">🌟 အဓိကဝန်ဆောင်မှုများ</h3>
-    <p>🛍️ လူတိုင်း အခမဲ့ဆိုင်ဖွင့်နိုင်မယ်။</p>
-    <p>🎬 ဗီဒီယိုတင်ပြီး မျှဝေနိုင်မယ်။</p>
-    <p>🔴 Live လွှင့်ပြီး အတူတူစကားပြောနိုင်မယ်။</p>
-    <p>👥 Group ဖွဲ့ပြီး ဓာတ်ပုံမျှဝေနိုင်မယ်။</p>
-    <p>💼 အချိန်ပိုင်းအလုပ်များ ရှာနိုင်မယ်။</p>
-    <p>🪙 Units နှင့် Gift စနစ် ပါဝင်မယ်။</p>
-  </div>
-  <div class="card">
-    <h3 class="gold">📢 အသိပေးချက်</h3>
-    <p>Royal World မှ ကြိုဆိုပါတယ်။</p>
-  </div>
-  <center>👑 Royal World © 2026</center>
+<div class="card">
+<h2 class="gold">မင်္ဂလာပါ 👋</h2>
+<p>Royal World မှ ကြိုဆိုပါတယ်။</p>
+<p>ကိုယ့် Account မှာ ပုံ၊ ဗီဒီယိုနဲ့ စာသားတွေ တင်နိုင်ပါပြီ။</p>
+<button onclick="showPage('account')">Post တင်ရန်</button>
+</div>
+<div class="card">
+<h3 class="gold">🌟 ဝန်ဆောင်မှုများ</h3>
+<p>🛍️ ဆိုင်ဖွင့်ခြင်း</p>
+<p>🎬 ဗီဒီယိုမျှဝေခြင်း</p>
+<p>🔴 Live လွှင့်ခြင်း</p>
+<p>👥 Group ဖွဲ့ခြင်း</p>
+<p>💼 အလုပ်ရှာခြင်း</p>
+<p>🪙 Units နှင့် Gift</p>
+</div>
+<div class="card">
+<h3 class="gold">📰 နောက်ဆုံး Post များ</h3>
+<div id="homeFeed"></div>
+</div>
+<center>👑 Royal World © 2026</center>
 </section>
 
 <section id="shop" class="page">
-  <h2 class="gold">🛍️ ဆိုင်</h2>
-  <div class="card">
-    <h3>အခမဲ့ဆိုင်ဖွင့်ရန်</h3>
-    <input id="shopName" placeholder="ဆိုင်အမည်">
-    <input id="productName" placeholder="ပစ္စည်းအမည်">
-    <input id="productPrice" placeholder="ဈေးနှုန်း">
-    <button onclick="addItem('shopList','productName','productPrice')">ပစ္စည်းတင်မယ်</button>
-  </div>
-  <div id="shopList"></div>
+<h2 class="gold">🛍️ ဆိုင်</h2>
+<div class="card">
+<h3>အခမဲ့ဆိုင်ဖွင့်ရန်</h3>
+<input id="shopName" placeholder="ဆိုင်အမည်">
+<input id="productName" placeholder="ပစ္စည်းအမည်">
+<input id="productPrice" placeholder="ဈေးနှုန်း">
+<button onclick="addItem('shopList','productName','productPrice')">ပစ္စည်းတင်မယ်</button>
+</div>
+<div id="shopList"></div>
 </section>
 
 <section id="video" class="page">
-  <h2 class="gold">🎬 ဗီဒီယို</h2>
-  <div class="card">
-    <input type="file" id="videoFile" accept="video/*">
-    <button onclick="previewVideo()">ဗီဒီယိုကြည့်မယ်</button>
-    <div id="videoPreview"></div>
-  </div>
+<h2 class="gold">🎬 ဗီဒီယို</h2>
+<p>Account မှာ တင်ထားတဲ့ ဗီဒီယို Post တွေကိုလည်း ဒီမှာ ကြည့်နိုင်ပါတယ်။</p>
+<div id="videoFeed"></div>
 </section>
 
 <section id="live" class="page">
-  <h2 class="gold">🔴 Live</h2>
-  <div class="card">
-    <input id="liveRoom" placeholder="Live Room အမည်">
-    <input id="liveName" placeholder="သင့်အမည်">
-    <button onclick="joinLive()">Live ဝင်မယ်</button>
-    <button onclick="leaveLive()">Live ထွက်မယ်</button>
-    <p id="liveStatus">Live မဝင်ရသေးပါ။</p>
-    <div id="liveVideo"></div>
-  </div>
+<h2 class="gold">🔴 Live</h2>
+<div class="card">
+<input id="liveRoom" placeholder="Live Room အမည်">
+<input id="liveName" placeholder="သင့်အမည်">
+<button onclick="joinLive()">Live ဝင်မယ်</button>
+<button onclick="leaveLive()">Live ထွက်မယ်</button>
+<p id="liveStatus">Live မဝင်ရသေးပါ။</p>
+<div id="liveVideo"></div>
+</div>
 </section>
 
 <section id="group" class="page">
-  <h2 class="gold">👥 Group</h2>
-  <div class="card">
-    <input id="groupName" placeholder="Group အမည်">
-    <button onclick="addText('groupList','groupName')">Group ဖွဲ့မယ်</button>
-  </div>
-  <div id="groupList"></div>
+<h2 class="gold">👥 Group</h2>
+<div class="card">
+<input id="groupName" placeholder="Group အမည်">
+<button onclick="addText('groupList','groupName')">Group ဖွဲ့မယ်</button>
+</div>
+<div id="groupList"></div>
 </section>
 
 <section id="jobs" class="page">
-  <h2 class="gold">💼 အချိန်ပိုင်းအလုပ်</h2>
-  <div class="card">
-    <input id="jobName" placeholder="အလုပ်အမည်">
-    <textarea id="jobDetail" placeholder="အလုပ်အကြောင်းအရာ"></textarea>
-    <button onclick="addText('jobList','jobName','jobDetail')">အလုပ်တင်မယ်</button>
-  </div>
-  <div id="jobList"></div>
+<h2 class="gold">💼 အချိန်ပိုင်းအလုပ်</h2>
+<div class="card">
+<input id="jobName" placeholder="အလုပ်အမည်">
+<textarea id="jobDetail" placeholder="အလုပ်အကြောင်းအရာ"></textarea>
+<button onclick="addText('jobList','jobName','jobDetail')">အလုပ်တင်မယ်</button>
+</div>
+<div id="jobList"></div>
 </section>
 
 <section id="units" class="page">
-  <h2 class="gold">🪙 Units & Gift</h2>
-  <div class="card">
-    <p>Units နှင့် Gift စနစ်</p>
-    <p>ဒီနေရာမှာ Units ဝယ်ယူခြင်း၊ Gift ပို့ခြင်းတို့ကို နောက်ပိုင်း ငွေပေးချေမှုစနစ်နဲ့ ချိတ်ဆက်မယ်။</p>
-    <p class="small">လက်ရှိမှာ ငွေပေးချေမှု မဖွင့်ရသေးပါ။</p>
-  </div>
+<h2 class="gold">🪙 Units & Gift</h2>
+<div class="card">
+<p>Units ဝယ်ယူခြင်းနှင့် Gift ပို့ခြင်းကို နောက်ပိုင်း ငွေပေးချေမှုစနစ်နဲ့ ချိတ်ဆက်မယ်။</p>
+<p class="small">လက်ရှိမှာ ငွေပေးချေမှု မဖွင့်ရသေးပါ။</p>
+</div>
 </section>
 
 <section id="account" class="page">
-  <h2 class="gold">👤 အကောင့်</h2>
-  <div class="card">
-    <p id="userEmail"></p>
-    <button onclick="logout()">အကောင့်ထွက်မယ်</button>
-  </div>
+<h2 class="gold">👤 ကိုယ်ပိုင် Account</h2>
+<div class="card">
+<p id="userEmail"></p>
+<input id="profileName" placeholder="သင့်အမည်">
+<button onclick="saveProfile()">အမည်သိမ်းမယ်</button>
+<p id="profileMessage" class="small"></p>
+</div>
+
+<div class="card">
+<h3 class="gold">✍️ Post အသစ်တင်ရန်</h3>
+<textarea id="postContent" rows="4" placeholder="ဘာတွေမျှဝေချင်လဲ ရေးပါ..."></textarea>
+<label>📷 ဓာတ်ပုံ သို့မဟုတ် ဗီဒီယိုရွေးပါ</label>
+<input id="postFile" type="file" accept="image/*,video/*">
+<p class="small">ဖိုင်အရွယ်အစား 50 MB အောက်ဖြစ်ရပါမယ်။</p>
+<button onclick="createPost()">Post တင်မယ်</button>
+<p id="postMessage" class="small"></p>
+</div>
+
+<div class="card">
+<h3 class="gold">📰 Post များ</h3>
+<button onclick="loadPosts()">ပြန်လည်ဖတ်ရှုမယ်</button>
+<div id="postFeed"></div>
+</div>
+
+<div class="card">
+<button onclick="logout()">အကောင့်ထွက်မယ်</button>
+</div>
 </section>
 </main>
 </div>
@@ -157,153 +180,304 @@ import {createClient} from
 
 let supabase;
 let currentUser=null;
+let profileUsername='Royal World User';
 const msg=document.getElementById('authMessage');
 
 try{
-  const response=await fetch('/config');
-  if(!response.ok) throw new Error('Config မရပါ');
-  const config=await response.json();
+ const response=await fetch('/config');
+ if(!response.ok) throw new Error('Config မရပါ');
+ const config=await response.json();
+ if(!config.supabaseUrl || !config.supabaseAnonKey)
+   throw new Error('Supabase setting မပြည့်စုံပါ');
 
-  if(!config.supabaseUrl || !config.supabaseAnonKey)
-    throw new Error('Supabase setting မပြည့်စုံပါ');
+ supabase=createClient(config.supabaseUrl,config.supabaseAnonKey);
 
-  supabase=createClient(config.supabaseUrl,config.supabaseAnonKey);
+ const {data:{session},error}=await supabase.auth.getSession();
+ if(error) throw error;
+ if(session) await showApp(session.user);
 
-  const {data:{session},error}=await supabase.auth.getSession();
-  if(error) throw error;
-  if(session) showApp(session.user);
-
-  supabase.auth.onAuthStateChange((_event,session)=>{
-    if(session) showApp(session.user);
-    else showLogin();
-  });
+ supabase.auth.onAuthStateChange((_event,session)=>{
+   if(session) showApp(session.user);
+   else showLogin();
+ });
 }catch(e){
-  msg.textContent='ချိတ်ဆက်မှု အမှား: '+e.message;
+ msg.textContent='ချိတ်ဆက်မှု အမှား: '+e.message;
 }
 
 window.googleLogin=async()=>{
-  if(!supabase){
-    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
-    return;
-  }
-
-  msg.textContent='Google နဲ့ အကောင့်ဝင်နေပါတယ်...';
-
-  const {error}=await supabase.auth.signInWithOAuth({
-    provider:'google',
-    options:{
-      redirectTo:window.location.origin
-    }
-  });
-
-  if(error){
-    msg.textContent='Google Login အမှား: '+error.message;
-  }
+ if(!supabase){msg.textContent='Supabase ချိတ်ဆက်မှု မရပါ။';return;}
+ msg.textContent='Google နဲ့ အကောင့်ဝင်နေပါတယ်...';
+ const {error}=await supabase.auth.signInWithOAuth({
+  provider:'google',
+  options:{redirectTo:window.location.origin}
+ });
+ if(error) msg.textContent='Google Login အမှား: '+error.message;
 };
 
 window.signup=async()=>{
-  if(!supabase){
-    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
-    return;
-  }
-
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-
-  if(!email || password.length<6){
-    msg.textContent='Email ထည့်ပါ။ Password အနည်းဆုံး ၆ လုံးရှိရပါမယ်။';
-    return;
-  }
-
-  msg.textContent='အကောင့်ဖွင့်နေပါတယ်...';
-  const {data,error}=await supabase.auth.signUp({email,password});
-
-  if(error){
-    msg.textContent=error.message;
-    return;
-  }
-
-  msg.textContent=data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email ထဲက အတည်ပြုလင့်ကို နှိပ်ပါ။';
-  if(data.session) showApp(data.session.user);
+ if(!supabase){msg.textContent='Supabase ချိတ်ဆက်မှု မရပါ။';return;}
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ if(!email || password.length<6){
+  msg.textContent='Email ထည့်ပါ။ Password အနည်းဆုံး ၆ လုံးရှိရပါမယ်။';return;
+ }
+ msg.textContent='အကောင့်ဖွင့်နေပါတယ်...';
+ const {data,error}=await supabase.auth.signUp({email,password});
+ if(error){msg.textContent=error.message;return;}
+ msg.textContent=data.session?'အကောင့်ဖွင့်ပြီးပါပြီ။':'Email ထဲက အတည်ပြုလင့်ကို နှိပ်ပါ။';
+ if(data.session) await showApp(data.session.user);
 };
 
 window.login=async()=>{
-  if(!supabase){
-    msg.textContent='Supabase ချိတ်ဆက်မှု မရသေးပါ။';
-    return;
-  }
-
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-
-  msg.textContent='အကောင့်ဝင်နေပါတယ်...';
-  const {data,error}=await supabase.auth.signInWithPassword({email,password});
-
-  if(error){
-    msg.textContent=error.message;
-    return;
-  }
-
-  showApp(data.user);
+ if(!supabase){msg.textContent='Supabase ချိတ်ဆက်မှု မရပါ။';return;}
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ msg.textContent='အကောင့်ဝင်နေပါတယ်...';
+ const {data,error}=await supabase.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+ await showApp(data.user);
 };
 
 window.logout=async()=>{
-  if(supabase) await supabase.auth.signOut();
+ if(supabase) await supabase.auth.signOut();
 };
 
-function showApp(user){
-  currentUser=user;
-  document.getElementById('authScreen').hidden=true;
-  document.getElementById('appShell').hidden=false;
-  document.getElementById('userEmail').textContent='Email: '+user.email;
+async function showApp(user){
+ currentUser=user;
+ document.getElementById('authScreen').hidden=true;
+ document.getElementById('appShell').hidden=false;
+ document.getElementById('userEmail').textContent='Email: '+(user.email||'');
+ await loadProfile(user);
+ await loadPosts();
 }
 
 function showLogin(){
-  document.getElementById('authScreen').hidden=false;
-  document.getElementById('appShell').hidden=true;
+ currentUser=null;
+ document.getElementById('authScreen').hidden=false;
+ document.getElementById('appShell').hidden=true;
 }
 
-window.showPage=(id)=>{
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+async function loadProfile(user){
+ const field=document.getElementById('profileName');
+ const status=document.getElementById('profileMessage');
+ const fallback=user.user_metadata?.full_name ||
+ user.user_metadata?.name ||
+ (user.email?user.email.split('@')[0]:'Royal User');
+
+ const {data,error}=await supabase.from('profiles')
+ .select('username').eq('id',user.id).maybeSingle();
+
+ if(error){
+  field.value=fallback;
+  status.textContent='Profile ဖတ်မရပါ: '+error.message;
+  profileUsername=fallback;
+  return;
+ }
+
+ if(!data){
+  const {error:saveError}=await supabase.from('profiles')
+  .upsert({id:user.id,username:fallback},{onConflict:'id'});
+  if(saveError) status.textContent='Profile သိမ်းမရပါ: '+saveError.message;
+  field.value=fallback;
+  profileUsername=fallback;
+ }else{
+  field.value=data.username||fallback;
+  profileUsername=field.value;
+ }
+}
+
+window.saveProfile=async()=>{
+ if(!currentUser)return;
+ const username=document.getElementById('profileName').value.trim();
+ const status=document.getElementById('profileMessage');
+ if(!username){status.textContent='အမည်ထည့်ပါ။';return;}
+ status.textContent='သိမ်းနေပါတယ်...';
+ const {error}=await supabase.from('profiles').upsert({
+  id:currentUser.id,
+  username,
+  updated_at:new Date().toISOString()
+ },{onConflict:'id'});
+ if(error){status.textContent='သိမ်းမရပါ: '+error.message;return;}
+ profileUsername=username;
+ status.textContent='အမည် သိမ်းပြီးပါပြီ။';
 };
 
+window.showPage=(id)=>{
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='video') renderVideoFeed();
+};
+
+window.createPost=async()=>{
+ if(!currentUser || !supabase)return;
+ const content=document.getElementById('postContent').value.trim();
+ const file=document.getElementById('postFile').files[0];
+ const status=document.getElementById('postMessage');
+
+ if(!content && !file){status.textContent='စာသား သို့မဟုတ် ဓာတ်ပုံ/ဗီဒီယို ရွေးပါ။';return;}
+ if(file && file.size>50*1024*1024){
+  status.textContent='ဖိုင်အရွယ်အစား 50 MB ထက်ကျော်နေပါတယ်။';return;
+ }
+
+ status.textContent='Post တင်နေပါတယ်...';
+ let mediaUrl=null;
+ let mediaType=null;
+
+ if(file){
+  mediaType=file.type.startsWith('video/')?'video':'image';
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path=currentUser.id+'/'+Date.now()+'_'+safeName;
+  const {error:uploadError}=await supabase.storage
+   .from('royal-world-media').upload(path,file,{upsert:false});
+
+  if(uploadError){
+   status.textContent='ဖိုင်တင်မရပါ: '+uploadError.message;return;
+  }
+
+  const {data:urlData}=supabase.storage
+   .from('royal-world-media').getPublicUrl(path);
+  mediaUrl=urlData.publicUrl;
+ }
+
+ const {error}=await supabase.from('posts').insert({
+  user_id:currentUser.id,
+  content:content||null,
+  media_url:mediaUrl,
+  media_type:mediaType
+ });
+
+ if(error){
+  status.textContent='Post သိမ်းမရပါ: '+error.message;return;
+ }
+
+ document.getElementById('postContent').value='';
+ document.getElementById('postFile').value='';
+ status.textContent='Post တင်ပြီးပါပြီ။';
+ await loadPosts();
+};
+
+async function loadPosts(){
+ if(!supabase || !currentUser)return;
+ const feed=document.getElementById('postFeed');
+ feed.textContent='Post များ ဖတ်နေပါတယ်...';
+
+ const {data,error}=await supabase.from('posts')
+ .select('id,user_id,content,media_url,media_type,created_at')
+ .order('created_at',{ascending:false})
+ .limit(50);
+
+ if(error){
+  feed.textContent='Post ဖတ်မရပါ: '+error.message;return;
+ }
+
+ feed.innerHTML='';
+ const home=document.getElementById('homeFeed');
+ home.innerHTML='';
+
+ if(!data || data.length===0){
+  feed.textContent='Post မရှိသေးပါ။ ပထမဆုံး Post တင်လိုက်ပါ။';
+  home.textContent='Post မရှိသေးပါ။';
+  return;
+ }
+
+ data.forEach(post=>{
+  const card=makePostCard(post);
+  feed.appendChild(card);
+
+  const homeCard=makePostCard(post);
+  home.appendChild(homeCard);
+ });
+ renderVideoFeed();
+}
+
+function makePostCard(post){
+ const card=document.createElement('div');
+ card.className='card';
+
+ const owner=document.createElement('b');
+ owner.className='gold';
+ owner.textContent=post.user_id===currentUser?.id?
+ '👤 '+(profileUsername||'သင့် Account'):'👤 Royal World အဖွဲ့ဝင်';
+ card.appendChild(owner);
+
+ const date=document.createElement('p');
+ date.className='postDate';
+ date.textContent=post.created_at?
+ new Date(post.created_at).toLocaleString():'';
+ card.appendChild(date);
+
+ if(post.content){
+  const text=document.createElement('p');
+  text.className='postText';
+  text.textContent=post.content;
+  card.appendChild(text);
+ }
+
+ if(post.media_url && post.media_type==='image'){
+  const img=document.createElement('img');
+  img.src=post.media_url;
+  img.className='postMedia';
+  img.alt='Post image';
+  card.appendChild(img);
+ }
+
+ if(post.media_url && post.media_type==='video'){
+  const video=document.createElement('video');
+  video.src=post.media_url;
+  video.controls=true;
+  video.playsInline=true;
+  video.className='postMedia';
+  card.appendChild(video);
+ }
+
+ if(post.user_id===currentUser?.id){
+  const del=document.createElement('button');
+  del.textContent='Post ဖျက်မယ်';
+  del.onclick=()=>deletePost(post.id);
+  card.appendChild(del);
+ }
+ return card;
+}
+
+async function deletePost(id){
+ if(!confirm('ဒီ Post ကို ဖျက်မှာ သေချာပါသလား။'))return;
+ const {error}=await supabase.from('posts').delete().eq('id',id);
+ if(error){alert('ဖျက်မရပါ: '+error.message);return;}
+ await loadPosts();
+}
+
+function renderVideoFeed(){
+ const target=document.getElementById('videoFeed');
+ if(!target)return;
+ target.innerHTML='';
+ const cards=document.querySelectorAll('#postFeed .card');
+ let count=0;
+ cards.forEach(card=>{
+  if(card.querySelector('video')){
+   target.appendChild(card.cloneNode(true));
+   count++;
+  }
+ });
+ if(!count)target.textContent='ဗီဒီယို Post မရှိသေးပါ။ Account မှာ ဗီဒီယိုတင်နိုင်ပါတယ်။';
+}
+
 window.addItem=(listId,nameId,priceId)=>{
-  const name=document.getElementById(nameId).value.trim();
-  const price=document.getElementById(priceId).value.trim();
-
-  if(!name)return alert('ပစ္စည်းအမည်ထည့်ပါ');
-
-  const card=document.createElement('div');
-  card.className='card';
-  card.textContent=name+(price?' - '+price:'');
-  document.getElementById(listId).prepend(card);
+ const name=document.getElementById(nameId).value.trim();
+ const price=document.getElementById(priceId).value.trim();
+ if(!name)return alert('ပစ္စည်းအမည်ထည့်ပါ');
+ const card=document.createElement('div');
+ card.className='card';
+ card.textContent=name+(price?' - '+price:'');
+ document.getElementById(listId).prepend(card);
 };
 
 window.addText=(listId,nameId,detailId)=>{
-  const name=document.getElementById(nameId).value.trim();
-
-  if(!name)return alert('အမည်ထည့်ပါ');
-
-  const card=document.createElement('div');
-  card.className='card';
-  card.textContent=name+(detailId?' - '+document.getElementById(detailId).value:'');
-  document.getElementById(listId).prepend(card);
-};
-
-window.previewVideo=()=>{
-  const file=document.getElementById('videoFile').files[0];
-
-  if(!file)return alert('ဗီဒီယိုရွေးပါ');
-
-  const url=URL.createObjectURL(file);
-  document.getElementById('videoPreview').innerHTML='';
-
-  const v=document.createElement('video');
-  v.src=url;
-  v.controls=true;
-  v.style.width='100%';
-  document.getElementById('videoPreview').appendChild(v);
+ const name=document.getElementById(nameId).value.trim();
+ if(!name)return alert('အမည်ထည့်ပါ');
+ const card=document.createElement('div');
+ card.className='card';
+ card.textContent=name+(detailId?' - '+document.getElementById(detailId).value:'');
+ document.getElementById(listId).prepend(card);
 };
 </script>
 
@@ -314,49 +488,38 @@ import {Room,createLocalTracks} from
 let room=null;
 
 window.joinLive=async()=>{
-  const roomName=document.getElementById('liveRoom').value.trim();
-  const identity=document.getElementById('liveName').value.trim()||'Guest';
-
-  if(!roomName)return alert('Room အမည်ထည့်ပါ');
-
-  try{
-    const res=await fetch('/getToken',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({room:roomName,identity})
-    });
-
-    const data=await res.json();
-    if(!res.ok)throw new Error(data.error||'Token မရပါ');
-
-    room=new Room();
-    await room.connect(data.url,data.token);
-
-    const tracks=await createLocalTracks({audio:true,video:true});
-    for(const track of tracks)await room.localParticipant.publishTrack(track);
-
-    document.getElementById('liveStatus').textContent='Live ချိတ်ဆက်ပြီးပါပြီ။';
-
-    room.on('trackSubscribed',(track)=>{
-      if(track.kind==='video'){
-        const el=track.attach();
-        el.style.width='100%';
-        document.getElementById('liveVideo').appendChild(el);
-      }
-    });
-  }catch(e){
-    document.getElementById('liveStatus').textContent='Live အမှား: '+e.message;
-  }
+ const roomName=document.getElementById('liveRoom').value.trim();
+ const identity=document.getElementById('liveName').value.trim()||'Guest';
+ if(!roomName)return alert('Room အမည်ထည့်ပါ');
+ try{
+  const res=await fetch('/getToken',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({room:roomName,identity})
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||'Token မရပါ');
+  room=new Room();
+  await room.connect(data.url,data.token);
+  const tracks=await createLocalTracks({audio:true,video:true});
+  for(const track of tracks)await room.localParticipant.publishTrack(track);
+  document.getElementById('liveStatus').textContent='Live ချိတ်ဆက်ပြီးပါပြီ။';
+  room.on('trackSubscribed',(track)=>{
+   if(track.kind==='video'){
+    const el=track.attach();
+    el.style.width='100%';
+    document.getElementById('liveVideo').appendChild(el);
+   }
+  });
+ }catch(e){
+  document.getElementById('liveStatus').textContent='Live အမှား: '+e.message;
+ }
 };
 
 window.leaveLive=async()=>{
-  if(room){
-    await room.disconnect();
-    room=null;
-  }
-
-  document.getElementById('liveStatus').textContent='Live မှ ထွက်ပြီးပါပြီ။';
-  document.getElementById('liveVideo').innerHTML='';
+ if(room){await room.disconnect();room=null;}
+ document.getElementById('liveStatus').textContent='Live မှ ထွက်ပြီးပါပြီ။';
+ document.getElementById('liveVideo').innerHTML='';
 };
 </script>
 </body>

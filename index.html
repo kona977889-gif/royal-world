@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal World Live</title>
+<style>
+body {
+  background:#101323;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:20px;
+}
+input,button {
+  padding:13px;
+  margin:7px;
+  border-radius:9px;
+  border:0;
+}
+button {
+  background:#7045ff;
+  color:white;
+  font-weight:bold;
+}
+video {
+  width:100%;
+  max-width:500px;
+  background:#222;
+  border-radius:12px;
+  margin:8px;
+}
+#videos {
+  display:grid;
+  gap:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>👑 Royal World</h1>
+<h2>🔴 Live Room</h2>
+
+<input id="room" value="royal-room" placeholder="Room Name">
+<br>
+<input id="name" placeholder="Your Name">
+<br>
+<button id="join">Join Live</button>
+<button id="leave">Leave Live</button>
+
+<div id="videos"></div>
+
+<script type="module">
+import {
+  Room,
+  RoomEvent
+} from "https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.esm.mjs";
+
+let liveRoom;
+
+const videos = document.getElementById("videos");
+
+document.getElementById("join").onclick = async () => {
+  try {
+    const roomName = document.getElementById("room").value;
+    const participantName = document.getElementById("name").value;
+
+    if (!roomName || !participantName) {
+      alert("Name and Room required");
+      return;
+    }
+
+    const response = await fetch(
+      "/getToken",
+      {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          roomName,
+          participantName
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) throw new Error(data.error);
+
+    liveRoom = new Room();
+
+    liveRoom.on(RoomEvent.TrackSubscribed,
+      (track, publication, participant) => {
+        const element = track.attach();
+        element.dataset.participant = participant.identity;
+        videos.appendChild(element);
+      }
+    );
+
+    liveRoom.on(RoomEvent.TrackUnsubscribed,
+      track => {
+        track.detach().forEach(el => el.remove());
+      }
+    );
+
+    await liveRoom.connect(data.url, data.token);
+
+    await liveRoom.localParticipant.setCameraEnabled(true);
+    await liveRoom.localParticipant.setMicrophoneEnabled(true);
+
+    alert("Royal World Live Connected!");
+
+  } catch (error) {
+    alert("Live Error: " + error.message);
+  }
+};
+
+document.getElementById("leave").onclick = async () => {
+  if (liveRoom) {
+    await liveRoom.disconnect();
+    videos.innerHTML = "";
+    liveRoom = null;
+    alert("Live disconnected");
+  }
+};
+</script>
+
+</body>
+</html>

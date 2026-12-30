@@ -1,15 +1,18 @@
+JavaScript
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 const { AccessToken } = require("livekit-server-sdk");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 app.get("/", (req, res) => {
-  res.send("Royal World Server is running!");
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 app.post("/getToken", async (req, res) => {
@@ -40,11 +43,14 @@ app.post("/getToken", async (req, res) => {
       url: process.env.LIVEKIT_URL
     });
   } catch (error) {
-    res.status(500).json({ error: "Token generation failed" });
+    res.status(500).json({
+      error: "Token generation failed"
+    });
   }
 });
 
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log("Royal World Server running on " + PORT);
 });

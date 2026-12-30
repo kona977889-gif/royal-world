@@ -26,14 +26,26 @@ app.get("/config", (req, res) => {
   });
 });
 
-// Live ချိတ်ဆက်ရန်
+// LiveKit Token ထုတ်ပေးရန်
 app.post("/getToken", async (req, res) => {
   try {
-    const { roomName, participantName } = req.body;
+    const roomName = req.body.room || req.body.roomName;
+    const participantName =
+      req.body.identity || req.body.participantName;
 
     if (!roomName || !participantName) {
       return res.status(400).json({
         error: "Room name and participant name required"
+      });
+    }
+
+    if (
+      !process.env.LIVEKIT_API_KEY ||
+      !process.env.LIVEKIT_API_SECRET ||
+      !process.env.LIVEKIT_URL
+    ) {
+      return res.status(500).json({
+        error: "LiveKit settings မပြည့်စုံပါ"
       });
     }
 
@@ -53,13 +65,16 @@ app.post("/getToken", async (req, res) => {
       canSubscribe: true
     });
 
+    const token = await at.toJwt();
+
     res.json({
-      token: await at.toJwt(),
+      token,
       url: process.env.LIVEKIT_URL
     });
 
   } catch (error) {
-    console.error(error);
+    console.error("LiveKit Error:", error);
+
     res.status(500).json({
       error: "Token generation failed"
     });

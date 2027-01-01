@@ -34,6 +34,9 @@ section{padding:14px}
 .livePrice{color:#a87920;font-weight:bold}
 .videoBox video{width:100%;max-height:420px;background:#111;border-radius:10px}
 .backBtn{background:#fff;border:1px solid #c69a36}
+
+.followBtn{background:#fff;color:#8b6419;border:1px solid #c69a36;padding:7px 10px;margin-top:7px}
+.followCount{font-size:12px;color:#777;margin-left:6px}
 </style>
 </head>
 <body>
@@ -320,6 +323,36 @@ window.showPage=id=>{
  if(id==='live')loadGlobalLives('free');
 };
 
+
+async function toggleUserFollow(targetId,button){
+ if(!currentUser||targetId===currentUser.id)return say('profileMessage','ကိုယ့်အကောင့်ကို ကိုယ် Follow လုပ်လို့မရပါ။');
+ const {data:existing,error:readError}=await supabase.from('rw_user_follows').select('id').eq('follower_id',currentUser.id).eq('following_id',targetId).maybeSingle();
+ if(readError)return alert(readError.message);
+ if(existing){
+  const {error}=await supabase.from('rw_user_follows').delete().eq('id',existing.id);
+  if(error)return alert(error.message);
+  if(button)button.textContent='Follow';
+ }else{
+  const {error}=await supabase.from('rw_user_follows').insert({follower_id:currentUser.id,following_id:targetId});
+  if(error)return alert(error.message);
+  if(button)button.textContent='Following';
+ }
+}
+async function toggleShopFollow(shopId,button){
+ if(!currentUser)return;
+ const {data:existing,error:readError}=await supabase.from('rw_shop_follows').select('id').eq('follower_id',currentUser.id).eq('shop_id',shopId).maybeSingle();
+ if(readError)return alert(readError.message);
+ if(existing){
+  const {error}=await supabase.from('rw_shop_follows').delete().eq('id',existing.id);
+  if(error)return alert(error.message);
+  if(button)button.textContent='Follow';
+ }else{
+  const {error}=await supabase.from('rw_shop_follows').insert({follower_id:currentUser.id,shop_id:shopId});
+  if(error)return alert(error.message);
+  if(button)button.textContent='Following';
+ }
+}
+
 window.createShop=async()=>{
  const n=$('shopName').value.trim();
  if(!n)return say('shopMessage','ဆိုင်အမည်ထည့်ပါ။');
@@ -350,7 +383,8 @@ async function loadShops(){
   const b=document.createElement('b');b.textContent=s.shop_name;
   d.append(b);
   d.onclick=()=>openShop(s);
-  $('shopList').append(d);
+  const fb=document.createElement('button');fb.className='followBtn';fb.textContent='Follow';fb.onclick=async e=>{e.stopPropagation();await toggleShopFollow(s.id,fb);};
+  d.append(fb);$('shopList').append(d);
  });
  if(!data?.length)$('shopList').textContent='ဆိုင်မရှိသေးပါ။';
 }
@@ -364,9 +398,10 @@ async function openShop(s){
  $('shopDetail').replaceChildren();
  const h=document.createElement('h3');h.className='gold';h.textContent='🏪 '+s.shop_name;
  const p=document.createElement('p');p.textContent=s.description||'ဆိုင်အကြောင်း မဖော်ပြထားပါ။';
+ const follow=document.createElement('button');follow.className='followBtn';follow.textContent='ဆိုင် Follow လုပ်မယ်';follow.onclick=()=>toggleShopFollow(s.id,follow);
  const title=document.createElement('h3');title.textContent='📦 ဒီဆိုင်၏ ပစ္စည်းများ';
  const list=document.createElement('div');list.id='selectedShopProducts';
- $('shopDetail').append(h,p,title,list);
+ $('shopDetail').append(h,p,follow,title,list);
  const {data,error}=await supabase.from('rw_products')
   .select('id,shop_id,product_name,description,price')
   .eq('shop_id',s.id).order('created_at',{ascending:false});
@@ -464,7 +499,8 @@ async function loadGroupLives(){
   const h=document.createElement('h3');h.className='gold';h.textContent='🔴 '+l.title;
   const p=document.createElement('p');p.textContent=Number(l.price_units)===0?'အခမဲ့ Live':'ကြည့်ခ: '+l.price_units+' Units';
   const b=document.createElement('button');b.textContent='Live ကြည့်ရန်';b.onclick=()=>selectLive(l);
-  d.append(h,p,b);$('groupLiveList').append(d);
+  const fb=document.createElement('button');fb.className='followBtn';fb.textContent='Host ကို Follow';fb.onclick=()=>toggleUserFollow(l.host_id,fb);
+  d.append(h,p,b,fb);$('groupLiveList').append(d);
  });
 }
 
@@ -571,7 +607,8 @@ window.loadGlobalLives=async(type)=>{
   p.textContent=Number(l.price_units)===0?'အခမဲ့ Live':'ကြည့်ခ: '+l.price_units+' Units';
   const b=document.createElement('button');b.textContent='Live ကြည့်ရန်';
   b.onclick=()=>selectGlobalLive(l);
-  d.append(h,p,b);$('globalLiveList').append(d);
+  const fb=document.createElement('button');fb.className='followBtn';fb.textContent='Host ကို Follow';fb.onclick=()=>toggleUserFollow(l.host_id,fb);
+  d.append(h,p,b,fb);$('globalLiveList').append(d);
  });
 };
 

@@ -32,6 +32,15 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid
 .shop{min-width:125px;text-align:center;border:1px solid #c9a227;border-radius:10px;padding:12px;cursor:pointer}
 img{max-width:100%;border-radius:8px}
 hr{border:0;border-top:1px solid #eee}
+
+.social-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.social-btn{background:#fff;color:#9a7616;border:1px solid #c9a227;padding:8px 12px}
+.social-btn.liked{background:#fff0f0;color:#c62828;border-color:#c62828}
+.social-comments{border-top:1px solid #eee;margin-top:10px;padding-top:8px}
+.comment-item{padding:8px 0;border-bottom:1px solid #f1f1f1;font-size:14px}
+.comment-meta{font-size:11px;color:#777;margin-bottom:4px}
+.comment-delete{background:#b42318;padding:5px 8px;font-size:11px;margin-left:8px}
+
 #liveStage{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
 #liveStage video{width:100%;border-radius:10px;background:#111}
 .live-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -248,12 +257,85 @@ if(!selectedShop)return;
 const {data,error}=await db.from("rw_products").select("*").eq("shop_id",selectedShop).order("created_at",{ascending:false});
 if(error)return msg(error.message);
 document.getElementById("products").innerHTML=(data||[]).map(p=>`
-<div class="card">${p.image_url?`<img src="${safe(p.image_url)}">`:""}
+<div class="card">
+${p.image_url?`<img src="${safe(p.image_url)}" alt="${safe(p.product_name)}">`:""}
 <h3>${safe(p.product_name)}</h3><p>${safe(p.description)}</p>
 <p>ဈေးနှုန်း: ${p.price} | Stock: ${p.stock}</p>
+<div class="social-row" id="social_${p.id}">
+<button class="social-btn" onclick="toggleProductLike('${p.id}')">❤️ Like</button>
+<span class="small">Like: ...</span>
+<button class="social-btn" onclick="focusProductComment('${p.id}')">💬 Comment</button>
+<span class="small">Comment: ...</span>
+</div>
+<div class="social-comments">
+<div id="comments_${p.id}" class="small">မှတ်ချက်များ ဖွင့်နေသည်...</div>
+<textarea id="commentText_${p.id}" rows="2" placeholder="မှတ်ချက်ရေးပါ..."></textarea>
+<button onclick="submitProductComment('${p.id}')">မှတ်ချက်ပို့မယ်</button>
+</div>
 <input type="number" id="qty_${p.id}" value="1" min="1">
 <button onclick="orderProduct('${p.id}','${p.shop_id}')">မှာယူမယ်</button>
-${me&&p.owner_id===me.id?`<button style="background:#b42318" onclick="deleteProduct('${p.id}')">🗑️ ပစ္စည်းဖျက်မယ်</button>`:""}</div>`).join("")||"ပစ္စည်းမရှိသေးပါ";
+${me&&p.owner_id===me.id?`<button style="background:#b42318" onclick="deleteProduct('${p.id}')">🗑️ ပစ္စည်းဖျက်မယ်</button>`:""}
+</div>`).join("")||"ပစ္စည်းမရှိသေးပါ";
+(data||[]).forEach(p=>loadProductSocial(p.id));
+}
+async function loadProductSocial(pid){
+const [likesResult,commentsResult]=await Promise.all([
+db.from("rw_product_likes").select("user_id").eq("product_id",pid),
+db.from("rw_product_comments").select("id,user_id,comment,created_at").eq("product_id",pid).order("created_at",{ascending:false}).limit(50)
+]);
+const row=document.getElementById("social_"+pid);
+const list=document.getElementById("comments_"+pid);
+if(!row||!list)return;
+if(likesResult.error||commentsResult.error){
+list.textContent="Like/Comment စနစ်ကို Database ချိတ်ဆက်ရန် လိုအပ်နေပါသည်။";
+return;
+}
+const likes=likesResult.data||[], comments=commentsResult.data||[];
+const liked=!!me&&likes.some(x=>x.user_id===me.id);
+row.innerHTML=`
+<button class="social-btn ${liked?"liked":""}" onclick="toggleProductLike('${pid}')">${liked?"❤️ Liked":"🤍 Like"}</button>
+<span class="small">Like: ${likes.length}</span>
+<button class="social-btn" onclick="focusProductComment('${pid}')">💬 Comment</button>
+<span class="small">Comment: ${comments.length}</span>`;
+list.innerHTML=comments.map(c=>`<div class="comment-item">
+<div class="comment-meta">အသုံးပြုသူ ${safe(String(c.user_id).slice(0,8))} • ${c.created_at?new Date(c.created_at).toLocaleString():""}</div>
+<div>${safe(c.comment)}</div>
+${me&&c.user_id===me.id?`<button class="comment-delete" onclick="deleteProductComment('${c.id}','${pid}')">ဖျက်မယ်</button>`:""}
+</div>`).join("")||"မှတ်ချက်မရှိသေးပါ";
+}
+function focusProductComment(pid){
+const el=document.getElementById("commentText_"+pid);
+if(el)el.focus();
+}
+async function toggleProductLike(pid){
+if(!me)return msg("Like ပေးရန် Login ဝင်ပါ");
+const {data,error}=await db.from("rw_product_likes").select("id").eq("product_id",pid).eq("user_id",me.id).maybeSingle();
+if(error)return msg("Like မလုပ်နိုင်ပါ: "+error.message);
+if(data){
+const {error:delError}=await db.from("rw_product_likes").delete().eq("id",data.id).eq("user_id",me.id);
+if(delError)return msg(delError.message);
+}else{
+const {error:insError}=await db.from("rw_product_likes").insert({product_id:pid,user_id:me.id});
+if(insError)return msg(insError.message);
+}
+await loadProductSocial(pid);
+}
+async function submitProductComment(pid){
+if(!me)return msg("Comment ရေးရန် Login ဝင်ပါ");
+const el=document.getElementById("commentText_"+pid);
+const comment=(el?.value||"").trim();
+if(!comment)return msg("မှတ်ချက်ရေးပါ");
+const {error}=await db.from("rw_product_comments").insert({product_id:pid,user_id:me.id,comment});
+if(error)return msg("Comment မပို့နိုင်ပါ: "+error.message);
+el.value="";
+await loadProductSocial(pid);
+}
+async function deleteProductComment(cid,pid){
+if(!me)return msg("Login ဝင်ပါ");
+if(!confirm("ဒီမှတ်ချက်ကို ဖျက်မှာ သေချာပါသလား။"))return;
+const {error}=await db.from("rw_product_comments").delete().eq("id",cid).eq("user_id",me.id);
+if(error)return msg("ဖျက်မရပါ: "+error.message);
+await loadProductSocial(pid);
 }
 async function deleteProduct(pid){
 if(!me)return msg("Login ဝင်ပါ");

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff3a0"/><stop offset=".28" stop-color="#f6c52f"/><stop offset=".62" stop-color="#bd7b08"/><stop offset="1" stop-color="#ffe57a"/></linearGradient>
+ <linearGradient id="black" x2="0" y2="1"><stop stop-color="#333"/><stop offset=".5" stop-color="#050505"/><stop offset="1" stop-color="#292015"/></linearGradient>
+ <radialGradient id="globe"><stop stop-color="#242424"/><stop offset="1" stop-color="#030303"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="400" cy="410" rx="310" ry="310" fill="#000" opacity=".18" filter="url(#shadow)"/>
+<g fill="url(#gold)" stroke="#9b6500" stroke-width="5" stroke-linejoin="round">
+ <path d="M220 240 L165 95 L290 180 L400 45 L510 180 L635 95 L580 240 Z"/>
+ <path d="M165 95 L195 215 L220 240 L290 180 L330 235 L400 45 L470 235 L510 180 L580 240 L605 215 L635 95 L590 265 L210 265 Z"/>
+ <circle cx="165" cy="95" r="18"/><circle cx="290" cy="180" r="17"/><circle cx="400" cy="45" r="22"/><circle cx="510" cy="180" r="17"/><circle cx="635" cy="95" r="18"/>
+</g>
+<g fill="#c51624" stroke="#ffd85a" stroke-width="5"><path d="M400 95l25 35-25 35-25-35z"/><path d="M225 155l17 25-17 25-17-25z"/><path d="M575 155l17 25-17 25-17-25z"/></g>
+<circle cx="400" cy="410" r="230" fill="url(#globe)" stroke="url(#gold)" stroke-width="18"/>
+<g fill="url(#gold)" opacity=".95">
+ <path d="M270 265l48-24 26 10-9 28-36 8-7 28-33 4-12-25zM385 255l33-16 30 17-8 24-29 9-8 34-29-8-9-27zM485 320l40-18 35 17-7 35-30 15-10 39-34-14-10-35zM250 405l38-23 34 14 6 31-28 18-8 46-32-10-21-38zM430 470l39-18 36 19-8 34-36 11-14 38-30-16z"/>
+</g>
+<text x="400" y="505" text-anchor="middle" font-family="Georgia,serif" font-size="310" font-weight="bold" fill="url(#gold)" stroke="#8b5900" stroke-width="7">R</text>
+<ellipse cx="400" cy="430" rx="270" ry="65" transform="rotate(-18 400 430)" fill="none" stroke="url(#gold)" stroke-width="17"/>
+<g fill="url(#gold)" stroke="#8b5900" stroke-width="4"><path d="M95 540 Q400 480 705 540 L680 680 Q400 735 120 680 Z"/></g>
+<path d="M105 555 Q400 500 695 555 L670 665 Q400 710 130 665 Z" fill="url(#black)" stroke="#f5c438" stroke-width="7"/>
+<text x="400" y="620" text-anchor="middle" font-family="Georgia,serif" font-size="66" font-weight="bold" fill="url(#gold)" stroke="#9d6b0c" stroke-width="1.5">ROYAL WORLD</text>
+<text x="400" y="660" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#fff">One World • One Community</text>
+<g fill="url(#gold)"><path d="M400 680l10 20 22 3-16 15 4 22-20-11-20 11 4-22-16-15 22-3z"/><path d="M330 690l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z"/><path d="M470 690l8 16 18 2-13 12 3 18-16-9-16 9 3-18-13-12 18-2z"/></g>
+</svg>

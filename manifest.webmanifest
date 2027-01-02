@@ -1,0 +1,13 @@
+{
+  "name": "ROYAL WORLD",
+  "short_name": "ROYAL WORLD",
+  "description": "One World • One Community",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#c9a227",
+  "icons": [
+    { "src": "./app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

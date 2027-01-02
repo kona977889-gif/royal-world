@@ -170,6 +170,7 @@ async function session(){
 const {data}=await db.auth.getSession();
 me=data.session?.user||null;
 document.getElementById("userInfo").textContent=me?"Login: "+me.email:"Login မဝင်ရသေးပါ";
+if(me){const own=await db.from("rw_shops").select("id,shop_name").eq("owner_id",me.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(own.data&&!selectedShop){selectedShop=own.data.id;document.getElementById("productHeading").textContent=own.data.shop_name+" ၏ ပစ္စည်းများ";}}
 }
 async function signUp(){
 const {error}=await db.auth.signUp({email:val("email"),password:val("password")});
@@ -249,9 +250,16 @@ msg(error?error.message:"Group ဝင်ပြီးပါပြီ");
 }
 async function sendGroupMessage(){
 if(!me)return msg("Login ဝင်ပါ");
+if(!val("groupId")||!val("groupMessage"))return msg("Group ID နဲ့ စာရေးပါ");
 const {error}=await db.from("rw_group_messages").insert({group_id:val("groupId"),sender_id:me.id,message:val("groupMessage")});
 if(error)return msg(error.message);
-msg("စာပို့ပြီးပါပြီ");
+document.getElementById("groupMessage").value="";await loadGroupMessages();msg("စာပို့ပြီးပါပြီ");
+}
+async function loadGroupMessages(){
+const gid=val("groupId");if(!gid)return;
+const {data,error}=await db.from("rw_group_messages").select("sender_id,message,created_at").eq("group_id",gid).order("created_at",{ascending:true}).limit(100);
+if(error)return msg(error.message);
+document.getElementById("messages").innerHTML=(data||[]).map(m=>`<div class="card"><div class="small">${safe(m.sender_id)} • ${m.created_at?new Date(m.created_at).toLocaleString():""}</div><div>${safe(m.message)}</div></div>`).join("")||"စာမရှိသေးပါ";
 }
 async function createLive(){
 if(!me)return msg("Login ဝင်ပါ");

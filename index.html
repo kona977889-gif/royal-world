@@ -193,7 +193,7 @@ function msg(t){alert(t)}
 async function session(){
 const {data}=await db.auth.getSession();
 me=data.session?.user||null;
-document.getElementById("userInfo").textContent=me?"Login: "+me.email:"Login မဝင်ရသေးပါ";
+document.getElementById("userInfo").textContent=me?"Login: "+me.email+"\\nUser ID: "+me.id:"Login မဝင်ရသေးပါ";
 if(me){const own=await db.from("rw_shops").select("id,shop_name").eq("owner_id",me.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(own.data&&!selectedShop){selectedShop=own.data.id;document.getElementById("productHeading").textContent=own.data.shop_name+" ၏ ပစ္စည်းများ";}}
 }
 async function signUp(){

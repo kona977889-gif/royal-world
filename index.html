@@ -159,6 +159,14 @@ hr{border:0;border-top:1px solid #eee}
 <h3>👑 Admin Panel</h3>
 <div class="card">
 <p>Admin Phyo သာ အသုံးပြုနိုင်ပါသည်။</p>
+<h4>💰 အသုံးပြုသူကို Units ဖြည့်ပေးရန်</h4>
+<p class="small">Admin အကောင့်တစ်ခုတည်းသာ အသုံးပြုနိုင်သည်။ User ID ကို Account မှ ရယူပါ။</p>
+<input id="adminTargetUser" placeholder="အသုံးပြုသူ User ID (UUID)">
+<input id="adminUnitsAmount" type="number" min="1" step="1" placeholder="ဖြည့်ပေးမည့် Units အရေအတွက်">
+<input id="adminUnitsNote" placeholder="မှတ်ချက် (မဖြစ်မနေမဟုတ်ပါ)">
+<button onclick="adminAddUnits()">Units ဖြည့်ပေးမယ်</button>
+<pre id="adminUnitsResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<hr>
 <button onclick="adminReport()">Financial Report ကြည့်မယ်</button>
 <pre id="adminReport" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
 </div>
@@ -371,6 +379,18 @@ async function loadJobs(){
 const {data,error}=await db.from("rw_jobs").select("*").order("created_at",{ascending:false});
 if(error)return;
 document.getElementById("jobList").innerHTML=(data||[]).map(j=>`<div class="card"><b>${safe(j.job_title)}</b><p>${safe(j.description)}</p><p>လစာ: ${safe(j.salary)}</p></div>`).join("");
+}
+async function adminAddUnits(){
+const target=val("adminTargetUser");
+const units=Number(val("adminUnitsAmount"));
+const result=document.getElementById("adminUnitsResult");
+if(!me)return msg("Admin အကောင့်ဖြင့် Login ဝင်ပါ");
+if(!target)return msg("အသုံးပြုသူ User ID ထည့်ပါ");
+if(!Number.isSafeInteger(units)||units<=0)return msg("ဖြည့်မည့် Units ကို 1 ထက်ကြီးသော ကိန်းပြည့်ထည့်ပါ");
+if(!confirm(target+" အကောင့်ကို "+units+" Units ဖြည့်ပေးမှာ သေချာပါသလား။"))return;
+result.textContent="လုပ်ဆောင်နေသည်...";
+const {data,error}=await db.rpc("rw_admin_add_units",{p_user_id:target,p_units:units,p_note:val("adminUnitsNote")||null});
+result.textContent=error?("မအောင်မြင်ပါ: "+error.message):("အောင်မြင်ပါပြီ။ "+units+" Units ဖြည့်ပြီးပါပြီ။\n"+JSON.stringify(data));
 }
 async function adminReport(){
 const {data,error}=await db.rpc("rw_admin_financial_report");

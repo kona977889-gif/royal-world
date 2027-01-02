@@ -10,7 +10,10 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
-header{background:#fff;border-bottom:2px solid #c9a227;padding:15px;text-align:center;position:sticky;top:0;z-index:5}
+header{background:#fff;border-bottom:2px solid #c9a227;padding:8px 12px;text-align:center;position:sticky;top:0;z-index:5}
+.brand-header{padding:8px 12px;background:#fff;border-bottom:2px solid #c9a227;text-align:center}
+.brand-logo{display:block;width:min(100%,420px);height:auto;max-height:190px;object-fit:contain;margin:0 auto;border-radius:0}
+
 header h2{margin:0;color:#b28b19}
 nav{display:flex;overflow:auto;gap:8px;padding:10px;background:#fff;border-bottom:1px solid #ddd}
 button{background:#c9a227;color:#fff;border:0;border-radius:8px;padding:11px 15px;font-weight:bold;cursor:pointer}
@@ -32,9 +35,8 @@ hr{border:0;border-top:1px solid #eee}
 </style>
 </head>
 <body>
-<header>
-<h2>👑 ROYAL WORLD</h2>
-<div class="small">One World • One Community</div>
+<header class="brand-header">
+<img class="brand-logo" src="./royal-world-logo.svg" alt="ROYAL WORLD - One World • One Community">
 </header>
 <nav>
 <button onclick="show('home')">Home</button>

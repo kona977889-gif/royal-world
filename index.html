@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROYAL WORLD</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
@@ -24,6 +25,10 @@ input,textarea,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid
 .shop{min-width:125px;text-align:center;border:1px solid #c9a227;border-radius:10px;padding:12px;cursor:pointer}
 img{max-width:100%;border-radius:8px}
 hr{border:0;border-top:1px solid #eee}
+#liveStage{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+#liveStage video{width:100%;border-radius:10px;background:#111}
+.live-actions{display:flex;gap:8px;flex-wrap:wrap}
+.live-status{color:#98720d;font-weight:bold}
 </style>
 </head>
 <body>
@@ -98,6 +103,11 @@ hr{border:0;border-top:1px solid #eee}
 <button onclick="createLive()">Live ဖွင့်မယ်</button>
 </div>
 <div id="liveList"></div>
+<div class="card" id="livePlayerCard" style="display:none">
+<h3 id="livePlayerTitle">Live ကြည့်ရန်</h3><p id="liveStatus" class="live-status">ချိတ်ဆက်နေသည်...</p>
+<div id="liveStage"></div>
+<div class="live-actions"><button onclick="leaveLive()">Live မှထွက်မယ်</button><button id="endLiveBtn" style="display:none" onclick="endLive()">Live ပိတ်မယ်</button></div>
+</div>
 <div class="card">
 <h3>Live Gift ပို့ရန်</h3>
 <input id="giftLiveId" placeholder="Live ID">
@@ -153,7 +163,7 @@ hr{border:0;border-top:1px solid #eee}
 const SUPABASE_URL="https://rhvnnrtjroamorgeerqi.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_dFcme14jEgUSC2PlgxcoNw_p0jIoZqe";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-let me=null,selectedShop=null;
+let me=null,selectedShop=null,liveRoom=null,currentLiveId=null,currentLiveIsHost=false;
 
 function show(id){
 document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
@@ -263,14 +273,59 @@ document.getElementById("messages").innerHTML=(data||[]).map(m=>`<div class="car
 }
 async function createLive(){
 if(!me)return msg("Login ဝင်ပါ");
-const {error}=await db.from("rw_live_rooms").insert({host_id:me.id,title:val("liveTitle"),price_units:Number(val("livePrice")||0),status:"live"});
+if(!val("liveTitle"))return msg("Live အမည်ထည့်ပါ");
+const price=Number(val("livePrice")||0);
+if(!Number.isFinite(price)||price<0)return msg("ဝင်ကြေးမှန်ကန်စွာထည့်ပါ");
+if(price>0)return msg("Paid Live အတွက် ငွေပေးချေမှုစနစ် မချိတ်ရသေးပါ။ ယခု အခမဲ့ Live ကို 0 Units ဖြင့်ဖွင့်နိုင်ပါတယ်။");
+const {data,error}=await db.from("rw_live_rooms").insert({host_id:me.id,title:val("liveTitle"),price_units:0,status:"live"}).select("id,title").single();
 if(error)return msg(error.message);
-msg("Live Room ဖန်တီးပြီးပါပြီ။ Video Live အတွက် LiveKit ချိတ်ဆက်ရန် ကျန်ပါသေးသည်။");loadLives();
+await loadLives();
+await connectLive(data.id,true);
 }
 async function loadLives(){
-const {data,error}=await db.from("rw_live_rooms").select("id,title,host_id,price_units,status").eq("status","live");
-if(error)return;
-document.getElementById("liveList").innerHTML=(data||[]).map(l=>`<div class="card"><b>${safe(l.title)}</b><p>ဝင်ကြေး: ${l.price_units} Units</p><p>Live ID: ${l.id}</p></div>`).join("");
+const {data,error}=await db.from("rw_live_rooms").select("id,title,host_id,price_units,status").eq("status","live").order("created_at",{ascending:false});
+if(error)return msg(error.message);
+document.getElementById("liveList").innerHTML=(data||[]).map(l=>`<div class="card"><b>${safe(l.title)}</b><p>ဝင်ကြေး: ${l.price_units} Units</p><p class="small">Live ID: ${safe(l.id)}</p><button onclick="connectLive('${l.id}',false)" ${Number(l.price_units)>0?"disabled":""}>${Number(l.price_units)>0?"ငွေပေးချေမှုစနစ် မရသေးပါ":"Live ဝင်ကြည့်မယ်"}</button></div>`).join("")||"လက်ရှိ Live မရှိသေးပါ";
+}
+async function connectLive(liveId,isHost){
+if(!me)return msg("Live ဝင်ရန် Login ဝင်ပါ");
+if(!window.LivekitClient)return msg("LiveKit SDK မဖွင့်နိုင်ပါ။ Internet ချိတ်ဆက်မှုစစ်ပါ။");
+try{
+await leaveLive(false);
+const {data:{session},error:sessionError}=await db.auth.getSession();
+if(sessionError||!session?.access_token)return msg("Login ပြန်ဝင်ပါ");
+const response=await fetch("/getToken",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({liveId,room:"rw-"+liveId,identity:me.id,isHost})});
+const tokenData=await response.json();
+if(!response.ok)throw new Error(tokenData.error||"Live ချိတ်ဆက်မရပါ");
+liveRoom=new LivekitClient.Room({adaptiveStream:true,dynacast:true});
+currentLiveId=liveId;currentLiveIsHost=!!isHost;
+const stage=document.getElementById("liveStage");stage.innerHTML="";
+const attachTrack=(track)=>{const el=track.attach();if(track.kind==="video"){el.autoplay=true;el.playsInline=true;el.style.width="100%";}stage.appendChild(el);};
+liveRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track)=>attachTrack(track));
+liveRoom.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
+await liveRoom.connect(tokenData.url,tokenData.token);
+if(isHost){await liveRoom.localParticipant.setCameraEnabled(true);await liveRoom.localParticipant.setMicrophoneEnabled(true);document.getElementById("endLiveBtn").style.display="inline-block";}
+else document.getElementById("endLiveBtn").style.display="none";
+for(const p of liveRoom.remoteParticipants.values())for(const pub of p.trackPublications.values())if(pub.isSubscribed&&pub.track)attachTrack(pub.track);
+document.getElementById("livePlayerCard").style.display="block";
+document.getElementById("livePlayerTitle").textContent=isHost?"သင်၏ Live":"ROYAL WORLD Live";
+document.getElementById("liveStatus").textContent=isHost?"သင် Live လွှင့်နေပါပြီ":"Live ကြည့်နေပါသည်";
+document.getElementById("livePlayerCard").scrollIntoView({behavior:"smooth",block:"start"});
+}catch(e){msg(e.message||"Live ချိတ်ဆက်ရာတွင် အမှားဖြစ်နေပါသည်");}
+}
+async function leaveLive(hide=true){
+if(liveRoom){try{await liveRoom.disconnect();}catch(e){}liveRoom=null;}
+currentLiveId=null;currentLiveIsHost=false;
+document.getElementById("liveStage").innerHTML="";
+document.getElementById("endLiveBtn").style.display="none";
+if(hide)document.getElementById("livePlayerCard").style.display="none";
+}
+async function endLive(){
+if(!currentLiveId||!currentLiveIsHost||!me)return;
+const id=currentLiveId;
+const {error}=await db.from("rw_live_rooms").update({status:"ended"}).eq("id",id).eq("host_id",me.id);
+if(error)return msg(error.message);
+await leaveLive();msg("Live ပိတ်ပြီးပါပြီ");await loadLives();
 }
 async function sendGift(){
 if(!me)return msg("Gift ပို့ရန် Login ဝင်ပါ");

@@ -309,8 +309,15 @@ const attachTrack=(track)=>{const el=track.attach();if(track.kind==="video"){el.
 liveRoom.on(LivekitClient.RoomEvent.TrackSubscribed,(track)=>attachTrack(track));
 liveRoom.on(LivekitClient.RoomEvent.TrackUnsubscribed,(track)=>track.detach().forEach(el=>el.remove()));
 await liveRoom.connect(tokenData.url,tokenData.token);
-if(isHost){await liveRoom.localParticipant.setCameraEnabled(true);await liveRoom.localParticipant.setMicrophoneEnabled(true);document.getElementById("endLiveBtn").style.display="inline-block";}
-else document.getElementById("endLiveBtn").style.display="none";
+if(isHost){
+await liveRoom.localParticipant.setCameraEnabled(true);
+await liveRoom.localParticipant.setMicrophoneEnabled(true);
+document.getElementById("endLiveBtn").style.display="inline-block";
+// Show the host's own camera preview in the Live stage.
+for(const pub of liveRoom.localParticipant.trackPublications.values()){
+if(pub.track && pub.track.kind==="video")attachTrack(pub.track);
+}
+}else document.getElementById("endLiveBtn").style.display="none";
 for(const p of liveRoom.remoteParticipants.values())for(const pub of p.trackPublications.values())if(pub.isSubscribed&&pub.track)attachTrack(pub.track);
 document.getElementById("livePlayerCard").style.display="block";
 document.getElementById("livePlayerTitle").textContent=isHost?"သင်၏ Live":"ROYAL WORLD Live";

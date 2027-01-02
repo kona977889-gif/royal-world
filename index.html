@@ -69,6 +69,7 @@ hr{border:0;border-top:1px solid #eee}
 <h3>ဆိုင်ဖွင့်ရန်</h3>
 <input id="shopName" placeholder="ဆိုင်အမည်">
 <textarea id="shopDesc" placeholder="ဆိုင်အကြောင်း"></textarea>
+<input id="shopLocation" placeholder="ဆိုင်တည်နေရာ (ဥပမာ - ရန်ကုန်၊ လှည်းတန်း)">
 <button onclick="createShop()">အခမဲ့ဆိုင်ဖွင့်မယ်</button>
 </div>
 <div class="card">
@@ -213,7 +214,7 @@ async function logout(){await db.auth.signOut();me=null;await session();msg("Log
 async function createShop(){
 if(!me)return msg("အရင် Login ဝင်ပါ");
 const name=val("shopName");if(!name)return msg("ဆိုင်အမည်ထည့်ပါ");
-const {data,error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:name,description:val("shopDesc")}).select("id,shop_name").single();
+const {data,error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:name,description:val("shopDesc"),location:val("shopLocation")}).select("id,shop_name").single();
 if(error)return msg(error.message);
 selectedShop=data.id;document.getElementById("productHeading").textContent=data.shop_name+" ၏ ပစ္စည်းများ";
 msg("ဆိုင်ဖွင့်ပြီးပါပြီ။ ယခု ပစ္စည်းတင်နိုင်ပါပြီ။");await loadShops();await loadProducts();
@@ -221,7 +222,7 @@ msg("ဆိုင်ဖွင့်ပြီးပါပြီ။ ယခု ပ�
 async function loadShops(){
 const {data,error}=await db.from("rw_shops").select("*").order("created_at",{ascending:false});
 if(error)return;
-const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}')">🏪<br>${safe(s.shop_name)}</div>`).join("");
+const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}')">🏪<br>${safe(s.shop_name)}${s.location?`<br><small>📍 ${safe(s.location)}</small>`:""}</div>`).join("");
 document.getElementById("shops").innerHTML=html||"ဆိုင်မရှိသေးပါ";
 document.getElementById("homeShops").innerHTML=html;
 }
@@ -250,7 +251,15 @@ document.getElementById("products").innerHTML=(data||[]).map(p=>`
 <h3>${safe(p.product_name)}</h3><p>${safe(p.description)}</p>
 <p>ဈေးနှုန်း: ${p.price} | Stock: ${p.stock}</p>
 <input type="number" id="qty_${p.id}" value="1" min="1">
-<button onclick="orderProduct('${p.id}','${p.shop_id}')">မှာယူမယ်</button></div>`).join("")||"ပစ္စည်းမရှိသေးပါ";
+<button onclick="orderProduct('${p.id}','${p.shop_id}')">မှာယူမယ်</button>
+${me&&p.owner_id===me.id?`<button style="background:#b42318" onclick="deleteProduct('${p.id}')">🗑️ ပစ္စည်းဖျက်မယ်</button>`:""}</div>`).join("")||"ပစ္စည်းမရှိသေးပါ";
+}
+async function deleteProduct(pid){
+if(!me)return msg("Login ဝင်ပါ");
+if(!confirm("ဒီပစ္စည်းကို ဖျက်မှာ သေချာပါသလား။"))return;
+const {error}=await db.from("rw_products").delete().eq("id",pid).eq("owner_id",me.id);
+if(error)return msg("ဖျက်မရပါ: "+error.message);
+msg("ပစ္စည်းဖျက်ပြီးပါပြီ");await loadProducts();
 }
 async function orderProduct(pid,sid){
 const q=Number(document.getElementById("qty_"+pid).value);

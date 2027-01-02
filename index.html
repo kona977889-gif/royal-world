@@ -183,23 +183,27 @@ me=data.user;await session();msg("Login အောင်မြင်ပါပြ�
 async function logout(){await db.auth.signOut();me=null;await session();msg("Logout ပြီးပါပြီ")}
 async function createShop(){
 if(!me)return msg("အရင် Login ဝင်ပါ");
-const {error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:val("shopName"),description:val("shopDesc")});
+const name=val("shopName");if(!name)return msg("ဆိုင်အမည်ထည့်ပါ");
+const {data,error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:name,description:val("shopDesc")}).select("id,shop_name").single();
 if(error)return msg(error.message);
-msg("ဆိုင်ဖွင့်ပြီးပါပြီ");loadShops();
+selectedShop=data.id;document.getElementById("productHeading").textContent=data.shop_name+" ၏ ပစ္စည်းများ";
+msg("ဆိုင်ဖွင့်ပြီးပါပြီ။ ယခု ပစ္စည်းတင်နိုင်ပါပြီ။");await loadShops();await loadProducts();
 }
 async function loadShops(){
 const {data,error}=await db.from("rw_shops").select("*").order("created_at",{ascending:false});
 if(error)return;
-const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}','${safe(s.shop_name)}')">🏪<br>${safe(s.shop_name)}</div>`).join("");
+const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}')">🏪<br>${safe(s.shop_name)}</div>`).join("");
 document.getElementById("shops").innerHTML=html||"ဆိုင်မရှိသေးပါ";
 document.getElementById("homeShops").innerHTML=html;
 }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function openShop(id,name){
-selectedShop=id;document.getElementById("productHeading").textContent=name+" ၏ ပစ္စည်းများ";loadProducts();
+async function openShop(id){
+selectedShop=id;const {data}=await db.from("rw_shops").select("shop_name").eq("id",id).maybeSingle();
+document.getElementById("productHeading").textContent=(data?.shop_name||"ဆိုင်")+" ၏ ပစ္စည်းများ";await loadProducts();
 }
 async function addProduct(){
-if(!me||!selectedShop)return msg("ကိုယ့်ဆိုင်ကို အရင်ဖွင့်ပြီး ရွေးပါ");
+if(!me)return msg("အရင် Login ဝင်ပါ");if(!selectedShop)return msg("အရင် ကိုယ့်ဆိုင်ကို ဖွင့်ပါ သို့မဟုတ် ရွေးပါ");
+if(!val("productName")||!val("productPrice")||Number(val("productPrice"))<=0)return msg("ပစ္စည်းအမည်နဲ့ မှန်ကန်တဲ့ဈေးနှုန်းထည့်ပါ");
 const {error}=await db.from("rw_products").insert({
 shop_id:selectedShop,owner_id:me.id,product_name:val("productName"),
 description:val("productDesc"),price:Number(val("productPrice")),
@@ -238,7 +242,9 @@ if(error)return;
 document.getElementById("groupList").innerHTML=(data||[]).map(g=>`<div class="card"><b>${safe(g.group_name)}</b><p>${safe(g.description)}</p><button onclick="joinGroup('${g.id}')">Join</button><button onclick="document.getElementById('groupId').value='${g.id}'">Chat ဖွင့်</button></div>`).join("");
 }
 async function joinGroup(id){
+if(!me)return msg("Group ဝင်ရန် အရင် Login ဝင်ပါ");
 const {error}=await db.from("rw_group_members").insert({group_id:id,user_id:me.id});
+if(error&&/duplicate|unique/i.test(error.message))return msg("ဒီ Group ထဲမှာ ရှိပြီးသားပါ");
 msg(error?error.message:"Group ဝင်ပြီးပါပြီ");
 }
 async function sendGroupMessage(){
@@ -259,6 +265,8 @@ if(error)return;
 document.getElementById("liveList").innerHTML=(data||[]).map(l=>`<div class="card"><b>${safe(l.title)}</b><p>ဝင်ကြေး: ${l.price_units} Units</p><p>Live ID: ${l.id}</p></div>`).join("");
 }
 async function sendGift(){
+if(!me)return msg("Gift ပို့ရန် Login ဝင်ပါ");
+if(!val("giftLiveId")||!val("giftName")||Number(val("giftUnits"))<=0)return msg("Live ID၊ Gift အမည်နဲ့ Units ဖြည့်ပါ");
 const {data,error}=await db.rpc("rw_send_live_gift",{
 p_live_id:val("giftLiveId"),p_receiver_id:val("giftReceiver"),
 p_gift_name:val("giftName"),p_units:Number(val("giftUnits"))
@@ -273,6 +281,7 @@ document.getElementById("walletBalance").textContent=error?error.message:"လက
 }
 async function addJob(){
 if(!me)return msg("Login ဝင်ပါ");
+if(!val("jobTitle"))return msg("အလုပ်အမည်ထည့်ပါ");
 const {error}=await db.from("rw_jobs").insert({owner_id:me.id,job_title:val("jobTitle"),salary:val("jobSalary"),description:val("jobDesc")});
 if(error)return msg(error.message);
 msg("အလုပ်တင်ပြီးပါပြီ");loadJobs();

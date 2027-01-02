@@ -250,13 +250,18 @@ msg("Group ဖွင့်ပြီးပါပြီ");loadGroups();
 async function loadGroups(){
 const {data,error}=await db.from("rw_groups").select("*").order("created_at",{ascending:false});
 if(error)return;
-document.getElementById("groupList").innerHTML=(data||[]).map(g=>`<div class="card"><b>${safe(g.group_name)}</b><p>${safe(g.description)}</p><button onclick="joinGroup('${g.id}')">Join</button><button onclick="document.getElementById('groupId').value='${g.id}'">Chat ဖွင့်</button></div>`).join("");
+document.getElementById("groupList").innerHTML=(data||[]).map(g=>`<div class="card"><b>${safe(g.group_name)}</b><p>${safe(g.description)}</p><button onclick="joinGroup('${g.id}')">Join</button><button onclick="openGroupChat('${g.id')">Chat ဖွင့်</button></div>`).join("");
 }
 async function joinGroup(id){
 if(!me)return msg("Group ဝင်ရန် အရင် Login ဝင်ပါ");
 const {error}=await db.from("rw_group_members").insert({group_id:id,user_id:me.id});
 if(error&&/duplicate|unique/i.test(error.message))return msg("ဒီ Group ထဲမှာ ရှိပြီးသားပါ");
 msg(error?error.message:"Group ဝင်ပြီးပါပြီ");
+}
+async function openGroupChat(id){
+document.getElementById("groupId").value=id;
+await loadGroupMessages();
+document.getElementById("groupMessage").focus();
 }
 async function sendGroupMessage(){
 if(!me)return msg("Login ဝင်ပါ");

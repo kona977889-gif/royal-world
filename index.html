@@ -69,7 +69,8 @@ hr{border:0;border-top:1px solid #eee}
 <h3>ဆိုင်ဖွင့်ရန်</h3>
 <input id="shopName" placeholder="ဆိုင်အမည်">
 <textarea id="shopDesc" placeholder="ဆိုင်အကြောင်း"></textarea>
-<input id="shopLocation" placeholder="ဆိုင်တည်နေရာ (ဥပမာ - ရန်ကုန်၊ လှည်းတန်း)">
+<input id="shopLocation" placeholder="ဆိုင်တည်နေရာ / မြို့နယ် (ဥပမာ - ရန်ကုန်၊ လှည်းတန်း)">
+<input id="shopAddress" placeholder="ဆိုင်လိပ်စာအပြည့်အစုံ (လမ်း၊ ရပ်ကွက်၊ အမှတ်)">
 <button onclick="createShop()">အခမဲ့ဆိုင်ဖွင့်မယ်</button>
 </div>
 <div class="card">
@@ -214,7 +215,7 @@ async function logout(){await db.auth.signOut();me=null;await session();msg("Log
 async function createShop(){
 if(!me)return msg("အရင် Login ဝင်ပါ");
 const name=val("shopName");if(!name)return msg("ဆိုင်အမည်ထည့်ပါ");
-const {data,error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:name,description:val("shopDesc"),location:val("shopLocation")}).select("id,shop_name").single();
+const {data,error}=await db.from("rw_shops").insert({owner_id:me.id,shop_name:name,description:val("shopDesc"),location:val("shopLocation"),address:val("shopAddress")}).select("id,shop_name").single();
 if(error)return msg(error.message);
 selectedShop=data.id;document.getElementById("productHeading").textContent=data.shop_name+" ၏ ပစ္စည်းများ";
 msg("ဆိုင်ဖွင့်ပြီးပါပြီ။ ယခု ပစ္စည်းတင်နိုင်ပါပြီ။");await loadShops();await loadProducts();
@@ -222,14 +223,14 @@ msg("ဆိုင်ဖွင့်ပြီးပါပြီ။ ယခု ပ�
 async function loadShops(){
 const {data,error}=await db.from("rw_shops").select("*").order("created_at",{ascending:false});
 if(error)return;
-const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}')">🏪<br>${safe(s.shop_name)}${s.location?`<br><small>📍 ${safe(s.location)}</small>`:""}</div>`).join("");
+const html=(data||[]).map(s=>`<div class="shop" onclick="openShop('${s.id}')">🏪<br>${safe(s.shop_name)}${s.location?`<br><small>📍 ${safe(s.location)}</small>`:""}${s.address?`<br><small>🏠 ${safe(s.address)}</small>`:""}</div>`).join("");
 document.getElementById("shops").innerHTML=html||"ဆိုင်မရှိသေးပါ";
 document.getElementById("homeShops").innerHTML=html;
 }
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function openShop(id){
-selectedShop=id;const {data}=await db.from("rw_shops").select("shop_name").eq("id",id).maybeSingle();
-document.getElementById("productHeading").textContent=(data?.shop_name||"ဆိုင်")+" ၏ ပစ္စည်းများ";await loadProducts();
+selectedShop=id;const {data}=await db.from("rw_shops").select("shop_name,location,address").eq("id",id).maybeSingle();
+document.getElementById("productHeading").innerHTML=safe(data?.shop_name||"ဆိုင်")+" ၏ ပစ္စည်းများ"+(data?.location?"<br><small>📍 "+safe(data.location)+"</small>":"")+(data?.address?"<br><small>🏠 "+safe(data.address)+"</small>":"");await loadProducts();
 }
 async function addProduct(){
 if(!me)return msg("အရင် Login ဝင်ပါ");if(!selectedShop)return msg("အရင် ကိုယ့်ဆိုင်ကို ဖွင့်ပါ သို့မဟုတ် ရွေးပါ");
